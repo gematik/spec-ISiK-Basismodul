@@ -95,11 +95,9 @@ Neben der durchführenden Person wird auch die Organisation (z. B. Fachabteilung
 
 **Negativ:**
 - Server MÜSSEN die Information befüllen können, sofern sie vorliegt – ggf. Nachrüstbedarf bei Herstellern.
-- Systeminterne Funktionen (z. B. „Operateur“, „2. Assistenz“) müssen auf die für `performer.function` gebundene Terminologie gemappt werden.
 - Solange der offene Punkt zu `performer.function` nicht geklärt ist, ist der Use Case des Anfragenden (Funktionen im OP-Team) nicht kodiert abbildbar.
 - Clients MÜSSEN sowohl Referenzen als auch reine `display`-Angaben verarbeiten und darstellen können.
 - Angaben nur per `display` sind nicht strukturiert auswertbar (keine Suche, keine Verknüpfung zu Personenressourcen).
-- Keine Harmonisierung mit TI Common möglich, da dort kein Procedure-Profil existiert.
 - Für einen erheblichen Teil der Prozeduren (insb. Komplexbehandlungen, Medikamentengabe, pflegerische Leistungen, nachträglich kodierte Prozeduren) ist keine einzelne durchführende Person verfügbar (siehe Kontext). Ohne Einschränkung der MS-Definition sind entsprechende Testfälle im Bestätigungsverfahren für diese Prozeduren nicht sinnvoll erfüllbar.
 
 ## Offene Punkte
@@ -114,7 +112,7 @@ Neben der durchführenden Person wird auch die Organisation (z. B. Fachabteilung
 - **B: Nur ein ISiK-CodeSystem mit Funktionen innerhalb einer Prozedur** (Operateur, 2. Operateur, 1. Assistenz, 2. Assistenz, 3. Assistenz, Supervision). Die Berufsgruppe ergibt sich dann aus `performer.actor` (z. B. PractitionerRole). Erfordert die Entfernung von `coding only ISiKSnomedCTCoding` sowie die Definition und Pflege eines ISiK-eigenen CodeSystems.
 - **C: Kombiniertes ValueSet aus A und B.** Erlaubt beide Lesarten. Da `performer.function` 0..1 ist und mehrere `coding` in einem CodeableConcept dasselbe Konzept beschreiben müssen, kann pro Durchführendem nur eine der beiden Angaben gemacht werden; dies wäre im Profil festzulegen.
 
-**Zwischenstand:** Bis zur Klärung bleibt das bestehende Binding (`http://hl7.org/fhir/ValueSet/performer-role`, `preferred`, `coding only ISiKSnomedCTCoding`) unverändert.
+**Zwischenstand:** Bis zur Klärung bleibt das bestehende Binding (`http://hl7.org/fhir/ValueSet/performer-role`, `example`, `coding only ISiKSnomedCTCoding`) unverändert.
 
 **Klärung durch:** _offen_ (z. B. Rückfrage beim Anfragenden, Herstellerabfrage)  
 **Zieltermin:** _offen_

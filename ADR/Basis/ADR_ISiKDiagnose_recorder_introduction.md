@@ -2,7 +2,7 @@
 
 Datum: 2026-11-12  
 
-Status: Angenommen  
+Status: Vorgeschlagen  
 
 Ticket: PTDATA-2424
 
