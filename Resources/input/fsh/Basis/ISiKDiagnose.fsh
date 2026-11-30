@@ -164,7 +164,7 @@ Hinweise zu Inkompatibilitäten können über die [Portalseite](https://service.
   * reference MS
     * ^short = "Dokumentierende Instanz-Referenz"
     * ^comment = "**Begründung MS:** Die dokumentierende Instanz ist per Referenz anzugeben, da die Zuordnung einer dokumentierenden Instanz wichtig für die Nachvollziehbarkeit der Diagnose ist."
-  * display MS // Wollen wir das? Ist aus dem TI Commons
+  * display MS 
 * note MS
   * ^short = "Notizen"
   * ^comment = "Ergänzende Hinweise und Anmerkungen zur Diagnose"
