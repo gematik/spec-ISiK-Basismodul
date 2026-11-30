@@ -105,7 +105,7 @@ Hinweise zu Inkompatibilitäten können über die [Portalseite](https://service.
 * performer MS
   * function MS
     * ^short = "Durchführender"
-    * ^comment = "**Begründung Must-Support:** Die Angabe der durchführenden Instanz (z.B. Arzt oder Einrichtung) in einer Funktion ist für die Nachvollziehbarkeit und Datenintegrität der Prozedur erforderlich."
+    * ^comment = "**Begründung Must-Support:** Die Angabe der durchführenden Instanz (z.B. Arzt oder Fachabteilung) in einer Funktion ist für die Nachvollziehbarkeit und Datenintegrität der Prozedur erforderlich."
     * coding MS
   * actor MS
     * ^short = "Performer-Link"
