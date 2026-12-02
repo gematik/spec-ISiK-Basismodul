@@ -107,7 +107,11 @@ Dabei handelt es sich ausdrücklich nicht um eine Kritik an bestehenden Implemen
 
 #### Arbeitsdefinition des Einrichtungskontakts
 
-„Einrichtungskontakt: Kontakt auf oberster Ebene, der den gesamten Aufenthalt/Besuch in einer Gesundheitseinrichtung repräsentiert“ (Quelle: MII, https://medizininformatik-initiative.github.io/kerndatensatz-basis/2027.0.0-ballot/de/StructureDefinition-mii-pr-fall-kontakt-gesundheitseinrichtung.html#kontakthierarchien-und-kontaktebenen) 
+Laut MII handelt es sich bei dem Einrichtungskontakt um einen "Kontakt auf oberster Ebene, der den gesamten Aufenthalt/Besuch in einer Gesundheitseinrichtung repräsentiert". (Quelle: MII, https://medizininformatik-initiative.github.io/kerndatensatz-basis/2027.0.0-ballot/de/StructureDefinition-mii-pr-fall-kontakt-gesundheitseinrichtung.html#kontakthierarchien-und-kontaktebenen) 
+
+Eine weitere Definition wurde der zuvor genannten gegenübergestellt: Der Kontakt mit der Typen-Ausprägung "Einrichtungskontakt" kann als Behandlungszusammenhang verstanden werden (von Aufnahme bis Entlassung), inklusive vor- und nachstationärer Kontakte. 
+
+In der 2. AG haben verschiedene Teilnehme darauf hingewiesen, dass im Fall der letzten Definition jedoch eine Abgrenzung zur EpisodeOfCare nötig sei.
 
 
 #### Fragestellungen
