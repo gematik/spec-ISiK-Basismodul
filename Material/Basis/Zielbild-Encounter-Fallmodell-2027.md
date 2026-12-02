@@ -85,8 +85,8 @@ Es soll entschieden werden,
 Basierend auf Diskussionen mit der Industrie, Krankenhäusern und der MII wurde die Entscheidung getroffen, die EpisodeOfCare zunächst nicht in ISiK Aufzunehmen. 
 
 Gründe:
-- Die Strukturierung nach Versorgungsepisoden wird in Krankenhäusern aktuell nicht gelebt
-- Es gibt nur eine einzelne Interessensbekundung zu einem entsprechenden Profil von Seiten eines Krankenhauses und sonst keine konkrete Bedarfsmeldung von Herstellern oder Krankenhäusern
+- Die Strukturierung nach Versorgungsepisoden wird in Krankenhäusern aktuell nicht gelebt.
+- Es gibt eine einzelne Interessensbekundung zu einem entsprechenden Profil von Seiten eines Krankenhauskonzerns und sonst keine konkrete Bedarfsmeldung von Herstellern oder Krankenhäusern.
 
 ### 2. Rolle des Einrichtungskontakts
 
