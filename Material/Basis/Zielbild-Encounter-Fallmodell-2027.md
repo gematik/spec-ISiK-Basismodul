@@ -3,7 +3,7 @@
 
 Status: Diskussionsentwurf (laufende Fortschreibung)
 
-Letzte Änderung: 17.11.2026
+Letzte Änderung: 2.12.2026
 
 Dieses Dokument beschreibt identifizierte Fragestellungen und ein mögliches Zielbild für die Weiterentwicklung des ISiK Kontakt- (Encounter) und Fallmodells bis April 2027. Es handelt sich nicht um eine beschlossene Fachspezifikation.
 
@@ -236,7 +236,7 @@ ISiK soll eine konsistente und interoperable Empfehlung für Wiederaufnahmen ber
 
 #### Ziel
 
-Klärung der Modellierung organisatorischer und physischer Bewegungen innerhalb eines Aufenthaltes.
+Klärung der Modellierung organisatorischer (und ggf. auch physischer) Bewegungen innerhalb eines Aufenthaltes.
 
 #### Zu klärende Fragen
 
@@ -391,6 +391,8 @@ Die Arbeiten konzentrieren sich auf drei übergreifende Architekturfragen:
 1. Soll EpisodeOfCare künftig als eigenes Konzept zur Abbildung medizinischer Versorgungsepisoden Bestandteil von ISiK werden?
    - Abgelehnt: Nein, EpisodeOfCare wird nach dem Stand der Diskussion der 1. "AG Encounter" vom 10.9.2026 zunächst nicht weiterverfolgt.
 3. Welche langfristige Rolle soll der Einrichtungskontakt innerhalb des ISiK-Fallmodells neben dem Account einnehmen?
+   - Tendenz: Fürsprache zur Kontaktebene "Einrichtungskontakt" durch Vertreter von Software-Herstellern und MII-Vertretern (2. AG)
 4. Welchen fachlichen Geltungsbereich soll das ISiK-Fallmodell künftig abdecken, insbesondere hinsichtlich MVZs, ambulanter Krankenhausversorgung und sektorübergreifender Versorgungskontexte?
+   Tendenz: ambulante Fälle in Scope; MVZs out of Scope (2. AG; letzteres insbesondere durch DKG Vertreter geäußert)
 
 Von der Beantwortung dieser drei Fragen hängen wesentliche Teile der zukünftigen Encounter-Modellierung und der Weiterentwicklung des ISiK-Fallkonzepts ab. Insbesondere die Detailfragen zu Wiederaufnahmen, Diagnosen, Hierarchien, Profilstruktur, Locations und Fallakten können erst auf Basis dieser strategischen Entscheidungen abschließend spezifiziert werden.
