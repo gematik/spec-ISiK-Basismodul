@@ -324,7 +324,7 @@ RuleSet: OperationPatientEverything
   
   Ein ISiK Akteur darf sinnvolle Limits für die Einschränkung der Ergebnismenge definieren, wie die Forcierung von Pagination über den Parameter `_count` oder die Einschränkung des Zeitraums der zurückgegebenen Ressourcen über den Parameter `_since`. Hierbei sollten die Hinweise und vorgaben der [ISiK-Spezifikation zu Performance](https://gemspec.gematik.de/ig/fhir/isik/basis/6.0.0-rc1/UebergreifendeFestlegungen_Performance.html) beachtet werden.
   
-  Weitere Details siehe [Festlegungen zur Operation Patient-everything](https://gemspec.gematik.de/ig/fhir/isik/basis/6.0.0-rc1/UebergreifendeFestlegungen_Operation_PatientEverything.html)."
+  Weitere Details siehe [Festlegungen zur Operation Patient-everything](https://gemspec.gematik.de/ig/fhir/isik/basis/6.0.0/UebergreifendeFestlegungen_Operation_PatientEverything.html)."
 
 RuleSet: OperationEncounterEverything
 * operation[+]
@@ -341,5 +341,5 @@ RuleSet: OperationEncounterEverything
     
   Ein ISiK Akteur darf sinnvolle Limits für die Einschränkung der Ergebnismenge definieren, wie die Forcierung von Pagination über den Parameter `_count` oder die Einschränkung des Zeitraums der zurückgegebenen Ressourcen über den Parameter `_since`. Hierbei sollten die Hinweise und vorgaben der [ISiK-Spezifikation zu Performance](https://gemspec.gematik.de/ig/fhir/isik/basis/6.0.0-rc1/UebergreifendeFestlegungen_Performance.html) beachtet werden.
   
-  Weitere Details siehe [Festlegungen zur Operation Encounter-everything](https://gemspec.gematik.de/ig/fhir/isik/basis/6.0.0-rc1/UebergreifendeFestlegungen_Operation_EncounterEverything.html)."
+  Weitere Details siehe [Festlegungen zur Operation Encounter-everything](https://gemspec.gematik.de/ig/fhir/isik/basis/6.0.0/UebergreifendeFestlegungen_Operation_EncounterEverything.html)."
 
