@@ -43,10 +43,13 @@ const { buildClaimIndexFromDir, parseCompliesWithEntries } = require('./parse-va
 const {
   buildCompactResult,
   compactResultFromDetails,
+  countIssues,
   diffResults,
   embedPersistedResult,
   extractPersistedResult,
   renderDiffSection,
+  renderIssueCountSection,
+  totalIssueCount,
 } = require('./compare-results');
 
 const MARKER = '<!-- complieswith-validation-report -->';
@@ -145,9 +148,10 @@ Commit: \`${String(commit).slice(0, 7)}\`
     return;
   }
 
+  const issueTotal = totalIssueCount(current);
   const resultLine = entries.length === 0
     ? '\n**Keine CompliesWith-Fehler gefunden.**\n'
-    : `\n**${entries.length} CompliesWith-Fehler gefunden**${base ? `, davon **${newVsBase} neu** gegenüber \`${baseRef}\`` : ''}.\n`;
+    : `\n**${entries.length} CompliesWith-Fehler gefunden** (Paare aus ISiK-Profil und Zielprofil; ${issueTotal} Einzelmeldungen)${base ? `, davon **${newVsBase} neu** gegenüber \`${baseRef}\`` : ''}.\n`;
   const gateLine = isPullRequest
     ? '\nDer Job wird nur rot, wenn gegenüber der Basis neue CompliesWith-Fehler hinzugekommen sind, oder bei Infrastrukturfehlern.\n'
     : '\nReferenzlauf auf dem Hauptbranch: Das Ergebnis dient als Baseline für den Vergleich in PR-Kommentaren. Der Job wird nur bei Infrastrukturfehlern rot.\n';
@@ -155,14 +159,16 @@ Commit: \`${String(commit).slice(0, 7)}\`
     ? `\n${renderDiffSection({ current, base, baseRef, previous, isPullRequest })}`
     : '';
 
-  await writeSummary(core, `${header}${resultLine}${gateLine}${diffSection}${statusSection}`);
+  const issueCountSection = entries.length > 0 ? `\n${renderIssueCountSection(current)}` : '';
+
+  await writeSummary(core, `${header}${resultLine}${gateLine}${diffSection}${issueCountSection}${statusSection}`);
 
   if (!isPullRequest) {
     core.info('No pull_request context; job summary written, no PR comment.');
     return;
   }
 
-  let body = `${MARKER}\n${header}${resultLine}${gateLine}${diffSection}${statusSection}`;
+  let body = `${MARKER}\n${header}${resultLine}${gateLine}${diffSection}${issueCountSection}${statusSection}`;
 
   if (entries.length > 0) {
     const grouped = groupEntries(entries);
@@ -171,12 +177,15 @@ Commit: \`${String(commit).slice(0, 7)}\`
 
     for (const profile of Object.keys(grouped).sort(compareText)) {
       const comparedGroups = grouped[profile];
-      const count = Object.values(comparedGroups).reduce((sum, list) => sum + list.length, 0);
-      body += `\n<details>\n<summary><strong>${escapeInline(profile)}</strong> (${count})</summary>\n\n`;
+      const lists = Object.values(comparedGroups);
+      const pairCount = lists.length;
+      const issueCount = lists.flat().reduce((sum, entry) => sum + countIssues(entry), 0);
+      body += `\n<details>\n<summary><strong>${escapeInline(profile)}</strong> (${pairCount} ${pairCount === 1 ? 'Zielprofil' : 'Zielprofile'}, ${issueCount} Einzelmeldungen)</summary>\n\n`;
 
       for (const comparedProfile of Object.keys(comparedGroups).sort(compareText)) {
         const issues = comparedGroups[comparedProfile];
-        body += `#### Verglichen mit: ${escapeInline(comparedProfile)} (${issues.length})\n\n`;
+        const pairIssueCount = issues.reduce((sum, entry) => sum + countIssues(entry), 0);
+        body += `#### Verglichen mit: ${escapeInline(comparedProfile)} (${pairIssueCount} Einzelmeldungen)\n\n`;
         for (const issue of issues) {
           body += renderEntry(issue);
         }
@@ -205,10 +214,16 @@ function loadBaseline() {
   // Bevorzugt das kompakte Ergebnis (enthält Validator-URL und Dependency-Versionen),
   // sonst validation-details.json (Artefakte vor PTDATA-2431).
   const compact = readJsonIfExists(path.join(dir, RESULT_FILE));
-  if (compact && Array.isArray(compact.pairs)) {
-    return { ...compact, ...Object.fromEntries(Object.entries(meta).filter(([, value]) => value)) };
-  }
   const details = readJsonIfExists(path.join(dir, 'validation-details.json'));
+  if (compact && Array.isArray(compact.pairs)) {
+    const merged = { ...compact, ...Object.fromEntries(Object.entries(meta).filter(([, value]) => value)) };
+    // Kompaktes Ergebnis vor PTDATA-2517 ohne Zahl der Einzelmeldungen: Paare samt
+    // Zahlen aus validation-details.json desselben Artefakts ableiten.
+    if (totalIssueCount(compact) === null && details && Array.isArray(details.entries)) {
+      merged.pairs = compactResultFromDetails(details, meta).pairs;
+    }
+    return merged;
+  }
   if (details && Array.isArray(details.entries)) {
     return compactResultFromDetails(details, meta);
   }
@@ -258,6 +273,21 @@ function renderEntry(entry) {
     text += ` (${parts.join(', ')})`;
   }
   text += '\n';
+
+  if (Array.isArray(entry.issues) && entry.issues.length > 0) {
+    for (const issue of entry.issues) {
+      const severity = issue.severity && issue.severity !== 'error' ? ` (${issue.severity})` : '';
+      const location = issue.path ? `\`${escapeInline(issue.path)}\`: ` : '';
+      text += `  - ${location}${escapeInline(issue.text)}${severity}\n`;
+    }
+    // Hinweise ohne Meldungscharakter (z. B. nicht eindeutige Zuordnung) aus den Details
+    for (const detail of Array.isArray(entry.details) ? entry.details : []) {
+      if (!/^slice \w+:/.test(String(detail))) {
+        text += `  - ${escapeInline(detail)}\n`;
+      }
+    }
+    return text;
+  }
 
   for (const detail of Array.isArray(entry.details) ? entry.details : []) {
     text += `  - ${escapeInline(detail)}\n`;
