@@ -116,14 +116,24 @@ Zwei Referenzen je PR-Lauf:
 | **Voriger Lauf desselben PRs** | kompaktes JSON im bestehenden PR-Kommentar, als HTML-Kommentar `<!-- complieswith-result:… -->` (base64) | erster Lauf des PRs oder Kommentar gelöscht |
 
 Fehlt eine Referenz, steht das explizit in der Diff-Sektion. Die Diff-Sektion steht im Kommentar
-vor der Statusliste und der vollständigen Fehlerliste; die Job Summary enthält Kopf, Diff-Sektion
-und Statusliste.
+vor der Statusliste und der vollständigen Fehlerliste; die Job Summary enthält Kopf, Diff-Sektion,
+die Tabelle der Einzelmeldungen und die Statusliste.
 
-Das persistierte Ergebnis enthält die Paare sowie Run-ID, Commit, Zeitstempel, Validator-URL und
+**Einzelmeldungen (PTDATA-2517):** Ein Paar fasst mehrere Einzelmeldungen zusammen (je
+`slice error:`/`slice warn:`-Zeile eine). Der Report nennt ihre Gesamtzahl in der Ergebniszeile,
+listet sie je Paar in der Tabelle „Einzelmeldungen je Paar“ und vergleicht die Summe mit beiden
+Referenzen. Unveränderte Paare, deren Zahl der Einzelmeldungen sich geändert hat, werden mit
+„vorher → jetzt“ aufgeführt; so ist ein Fortschritt innerhalb eines Paars sichtbar, solange noch
+eine Meldung übrig ist. Die Zahl der Einzelmeldungen beeinflusst den Job-Status nicht.
+
+Das persistierte Ergebnis (Format `v: 2`) enthält die Paare mit der Zahl ihrer Einzelmeldungen
+(`[Profil, Zielprofil, Anzahl]`) sowie Run-ID, Commit, Zeitstempel, Validator-URL und
 die aufgelösten Dependency-Versionen. Haben sich Validator-URL oder Dependency-Versionen gegenüber
 der Referenz geändert, weist die Diff-Sektion darauf hin, weil sich Ergebnisse dann auch ohne
 Codeänderung verschieben können. Referenzen ohne diese Angaben (Artefakte vor PTDATA-2431)
-erzeugen keinen Hinweis.
+erzeugen keinen Hinweis. Fehlt einer Baseline im Format `v: 1` die Zahl der Einzelmeldungen, wird
+sie aus der `validation-details.json` desselben Artefakts abgeleitet; ein voriger PR-Lauf im alten
+Format wird als „Referenz ohne Zählung der Einzelmeldungen“ ausgewiesen.
 
 Bei `push`-Läufen gibt es keinen Vergleich; die Job Summary enthält Kopf und Statusliste.
 
@@ -162,10 +172,25 @@ endet bei der nächsten Validator-Meldung (`Error|Warning|Information @`) oder a
 Weicht die Anzahl der Einträge von der Anzahl der Meldungen ab, gibt `run-java-validator.js`
 eine Warnung im Job-Log aus.
 
+Jeder Eintrag enthält neben den rohen Detailzeilen (`details`) die Einzelmeldungen als `issues`
+mit `severity`, `path` und `text`. Den Elementpfad ermittelt der Parser in dieser Reihenfolge:
+
+1. aus der Sammelzeile nach `because:`, in der der Validator Meldungen ohne Pfad im Text ein
+   `at <Pfad>: ` voranstellt (Constraints, nicht erlaubte Typen, ValueSet-Bindings); bei
+   gleichlautenden Meldungen an mehreren Elementen der Reihe nach,
+2. aus dem Meldungstext selbst (`on the path <Pfad>`, `Mismatch in slicing [rules] at <Pfad>:`).
+
+Das Suffix `:null`, das der Validator bei Choice-Elementen ohne Slice-Namen anhängt, wird entfernt.
+Liefert der Validator keinen Pfad, bleibt `path` leer. Im Baseline-Lauf vom 02.12.2026 betrifft
+das 50 von 281 Einzelmeldungen: Warnungen zu nicht expandierbaren ValueSets (sie stehen nicht in
+der Sammelzeile) und Constraints der EU-Lab-Paare, denen der Validator kein `at <Pfad>:` voranstellt.
+`validation-details.json` enthält zusätzlich die Summen `issueCount` und `issuesWithoutPath`.
+
 Der Test `parse-validator-log.test.js` belegt dieses Verhalten ohne CI-Lauf anhand eines
 eingecheckten Rohlog-Ausschnitts (`fixtures/validation-raw.multi-violation.log`, vier Sektionen
-mit 2/5/0/2 Verstößen). `compare-results.test.js` deckt Diff, Persistierung und Rendering der
-Diff-Sektion ab. Beide laufen als erster Step des Workflows:
+mit 2/5/0/2 Verstößen, 66 Einzelmeldungen), einschließlich der Elementpfade mit und ohne Pfad.
+`compare-results.test.js` deckt Diff, Persistierung, Zählung der Einzelmeldungen und Rendering
+der Diff-Sektion ab. Beide laufen als erster Step des Workflows:
 
 ```
 node --test scripts/complieswith/parse-validator-log.test.js scripts/complieswith/compare-results.test.js

@@ -41,6 +41,7 @@ const path = require('path');
 
 const {
   buildClaimIndex,
+  buildIssues,
   countCompliesWithMessages,
   parseCompliesWithEntries,
 } = require('./parse-validator-log');
@@ -125,4 +126,80 @@ test('gleiches Zielprofil in verschiedenen Sektionen bleibt auch ohne Claim-Inde
   ].join('\n');
   const log = `${section('StructureDefinition-A.json')}\n\n${section('StructureDefinition-B.json')}\n`;
   assert.equal(parseCompliesWithEntries(log, new Map()).length, 2);
+});
+
+// ---- Elementpfad je Einzelmeldung (PTDATA-2517) ----------------------------------
+
+function findEntry(entries, file, comparedProfile) {
+  return entries.find((entry) => entry.file === file && entry.comparedProfile === comparedProfile);
+}
+
+test('je slice-Zeile genau eine Einzelmeldung mit Schweregrad und Text', () => {
+  const entries = parseCompliesWithEntries(rawLog, claimIndex);
+  for (const entry of entries) {
+    const sliceLines = entry.details.filter((detail) => /^slice \w+:/.test(detail));
+    assert.equal(entry.issues.length, sliceLines.length, `Anzahl Einzelmeldungen für ${entry.comparedProfile}`);
+  }
+  const total = entries.reduce((sum, entry) => sum + entry.issues.length, 0);
+  assert.equal(total, 66);
+  const warnings = entries.flatMap((entry) => entry.issues).filter((issue) => issue.severity === 'warning');
+  assert.equal(warnings.length, 2);
+});
+
+test('Pfad aus dem Meldungstext (Kardinalität, Slicing)', () => {
+  const entries = parseCompliesWithEntries(rawLog, claimIndex);
+  const emdaf = findEntry(entries, 'StructureDefinition-ISiKAllergieUnvertraeglichkeit.json', 'https://fhir.gevko.de/StructureDefinition/EMDAF_PR_AllergyIntolerance');
+  const meta = emdaf.issues.find((issue) => issue.text.includes("on the path AllergyIntolerance.meta "));
+  assert.equal(meta.path, 'AllergyIntolerance.meta');
+  const slice = emdaf.issues.find((issue) => issue.text.startsWith('Mismatch in slicing at AllergyIntolerance.extension:Druckkennzeichen'));
+  assert.equal(slice.path, 'AllergyIntolerance.extension:Druckkennzeichen_Allergien_Unvertraeglichkeiten');
+});
+
+test('Pfad aus der Sammelzeile für Constraint- und Typ-Meldungen, gleiche Texte der Reihe nach', () => {
+  const entries = parseCompliesWithEntries(rawLog, claimIndex);
+  const euCore = findEntry(entries, 'StructureDefinition-ISiKDiagnose.json', 'http://hl7.eu/fhir/base/StructureDefinition/condition-eu-core');
+  const constraint = euCore.issues.find((issue) => issue.text.startsWith('The constraint'));
+  assert.equal(constraint.path, 'Condition.bodySite');
+
+  const emdaf = findEntry(entries, 'StructureDefinition-ISiKAllergieUnvertraeglichkeit.json', 'https://fhir.gevko.de/StructureDefinition/EMDAF_PR_AllergyIntolerance');
+  const typeIssues = emdaf.issues.filter((issue) => /^The type '/.test(issue.text));
+  assert.equal(typeIssues.length, 3);
+  // ":null" (Choice ohne Slice-Namen) wird entfernt
+  assert.ok(typeIssues.every((issue) => issue.path === 'AllergyIntolerance.onset[x]'));
+});
+
+test('Meldungen ohne Pfad: Warnungen, die der Validator nicht in die Sammelzeile schreibt', () => {
+  const entries = parseCompliesWithEntries(rawLog, claimIndex);
+  const withoutPath = entries.flatMap((entry) => entry.issues).filter((issue) => !issue.path);
+  assert.equal(withoutPath.length, 2);
+  assert.ok(withoutPath.every((issue) => issue.severity === 'warning' && /cannot be expanded/.test(issue.text)));
+});
+
+test('buildIssues: Zuordnung über die Sammelzeile, auch bei gleichem Text an zwei Elementen', () => {
+  const aggregate = "at A.x: The constraint 'c' is defined in the claimed profile, but missing, at A.y: The constraint 'c' is defined in the claimed profile, but missing";
+  const issues = buildIssues([
+    "slice error: The constraint 'c' is defined in the claimed profile, but missing",
+    "slice error: The constraint 'c' is defined in the claimed profile, but missing",
+  ], aggregate);
+  assert.deepEqual(issues.map((issue) => issue.path), ['A.x', 'A.y']);
+});
+
+test('buildIssues: ohne Pfad in Sammelzeile und Text bleibt der Pfad null', () => {
+  const issues = buildIssues(["slice warn: The ValueSet 'v' cannot be expanded"], 'something else');
+  assert.deepEqual(issues, [{ severity: 'warning', path: null, text: "The ValueSet 'v' cannot be expanded" }]);
+});
+
+test('buildIssues: ohne slice-Zeilen gilt die Sammelzeile als eine Meldung', () => {
+  const issues = buildIssues([], "The min value of '0' on the path X.y does not comply with the value '1' from the claimed profile");
+  assert.equal(issues.length, 1);
+  assert.equal(issues[0].path, 'X.y');
+  assert.deepEqual(buildIssues([], ''), []);
+});
+
+test('buildIssues: Pfad aus "Mismatch in slicing rules at X:"', () => {
+  const issues = buildIssues([
+    "slice error: Mismatch in slicing rules at Observation.category: the discriminator 'Observation.category:VALUE' was not found",
+    "slice error: Mismatch in slicing rules at Observation.value[x]: 'open' when the claimed profile has 'closed'",
+  ], '');
+  assert.deepEqual(issues.map((issue) => issue.path), ['Observation.category', 'Observation.value[x]']);
 });
