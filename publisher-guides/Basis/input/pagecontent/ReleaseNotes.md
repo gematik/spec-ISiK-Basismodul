@@ -18,7 +18,7 @@ Datum: tbd.
 * `documentation` Klarstellung zur Quelle der Telematik-ID https://github.com/gematik/spec-ISiK-Basismodul/pull/1332
 * `improve` Update auf neues ValueSet für den Schwangerschaftsstatus aus dem IPS/ EPS https://github.com/gematik/spec-ISiK-Basismodul/pull/1354
 * `documentation` Telematik-ID in den Beispielen `KrankenhausOrganisationBeispiel` und `AbteilungAllgemeinchirurgieOrganisationBeispiel` an die Bildungsregel für Krankenhäuser angepasst https://github.com/gematik/spec-ISiK-Basismodul/pull/1384
-
+* `improve` Must-Support auf ISiKProzedur.performer und Condition.recorder ergänzt <https://github.com/gematik/spec-ISiK-Basismodul/pull/1371>
 
 ### Version 6.0.0
 
