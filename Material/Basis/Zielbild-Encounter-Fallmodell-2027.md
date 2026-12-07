@@ -29,7 +29,7 @@ Folgende Grundannahmen gelten zunächst als gesetzt und sollen im Rahmen dieser 
 - Die im deutschen Krankenhauswesen verwendete Fallnummer ist eine Abrechnungsnummer.
 - Die Fallnummer wird über den Account repräsentiert und umfasst regelmäßig mehrere Encounter.
 - Eine Fallnummer darf nicht als `Encounter.identifier` verwendet werden.
-   - Revision und erneute Prüfung nötig: Mit einer potentiellen Einführung des Einrichtungskontakt wird diese Annahme in dieser absoluten Form in Frage gestellt (Hintergrund: 2. AG Encounter - s.u.).
+   - Revision und erneute Prüfung nötig: Mit einer potentiellen Einführung des Einrichtungskontakts wird diese Annahme in dieser absoluten Form in Frage gestellt (Hintergrund: 2. AG Encounter - s.u.).
 - Die grundlegende Orientierung am bestehenden ISiK-6-Fallmodell bleibt erhalten.
 
 ## Strategische Grundsatzfragen
@@ -82,7 +82,7 @@ Es soll entschieden werden,
 
 #### Ergebnis
 
-Basierend auf Diskussionen mit der Industrie, Krankenhäusern und der MII wurde die Entscheidung getroffen, die EpisodeOfCare zunächst nicht in ISiK Aufzunehmen. 
+Basierend auf Diskussionen mit der Industrie, Krankenhäusern und der MII wurde die Entscheidung getroffen, die EpisodeOfCare zunächst nicht in ISiK aufzunehmen.
 
 Gründe:
 - Die Strukturierung nach Versorgungsepisoden wird in Krankenhäusern aktuell nicht gelebt.
@@ -111,7 +111,7 @@ Laut MII handelt es sich bei dem Einrichtungskontakt um einen "Kontakt auf obers
 
 Eine weitere Definition wurde der zuvor genannten gegenübergestellt: Der Kontakt mit der Typen-Ausprägung "Einrichtungskontakt" kann als Behandlungszusammenhang verstanden werden (von Aufnahme bis Entlassung), inklusive vor- und nachstationärer Kontakte. 
 
-In der 2. AG haben verschiedene Teilnehme darauf hingewiesen, dass im Fall der letzten Definition jedoch eine Abgrenzung zur EpisodeOfCare nötig sei.
+In der 2. AG haben verschiedene Teilnehmer darauf hingewiesen, dass im Fall der letzten Definition jedoch eine Abgrenzung zur EpisodeOfCare nötig sei.
 
 
 #### Fragestellungen
@@ -127,19 +127,19 @@ In der 2. AG haben verschiedene Teilnehme darauf hingewiesen, dass im Fall der l
 
 
 Eine wesentliche Funktion des Einrichtungskontakts diene der Nachvollziehbarkeit von Wiederaufnahmen: 
-Ohne verschiedene Einrichtungskontakte sei es nicht möglich eine Wiederaufnahme als solche zu erkennen (Quelle: AG Encounter - 2. Sitzung)
+Ohne verschiedene Einrichtungskontakte sei es nicht möglich, eine Wiederaufnahme als solche zu erkennen (Quelle: AG Encounter - 2. Sitzung).
 
 #### Weitere Hinweise rund um den Einrichtungskontakt (und weitere Kontaktebenen)
 
 Folgende Hinweise stellen Diskussionsstände dar und sind keine angenommenen Änderungsvorschläge.
 
 Hinweise aus AG Encounter - 2. Sitzung: 
-- Eine Definition des **Einrichtungskontakts als Behandlungsfall (von Aufnahme bis Entlassung), inklusive vor- und nachstätionärer Kontakte** sei sinnvoll (Hinweis zur möglichen Überarbeitung der o.g. Begriffsdefinition).
+- Eine Definition des **Einrichtungskontakts als Behandlungsfall (von Aufnahme bis Entlassung), inklusive vor- und nachstationärer Kontakte** sei sinnvoll (Hinweis zur möglichen Überarbeitung der o.g. Begriffsdefinition).
 - Die Fallnummer als `Encounter.identifier` solle nicht verboten werden; diese sei in vielen Quellsystemen identisch und diese schließe eine Verwendung für den Account nicht per se aus.
    - CAVE: der Ausschluss einer Fallnummer als Encounter.identifier war als "nicht verhandelbare Tatsache" postuliert worden (s.o.). Eine Prüfung bleibt hier in jedem Fall notwendig.
-- In einem KIS würden **ambulante Besuche als Versorgungsstellenkontakt** dokumentiert (betrifft auch "Geltungsbereich" - s.u.). Zugleich gebe es ambulante Fälle, die lange aufblieben (über Abrechnungsperiode hinaus). Zugleich sei die Semantik von Versorgungsstellenkontakten unklar.
+- In einem KIS würden **ambulante Besuche als Versorgungsstellenkontakt** dokumentiert (betrifft auch "Geltungsbereich" - s.u.). Zugleich gebe es ambulante Fälle, die lange offen blieben (über die Abrechnungsperiode hinaus). Zugleich sei die Semantik von Versorgungsstellenkontakten unklar.
 - *Organization* und *Location* (FHIR-Ressourcen) müssten bei der Debatte berücksichtigt werden.
-- Es sei ein Bedarf, dass Kontakte (auch Versorgungsstellen- nach Einrichtungskontakt) miteinander verknüpft werden könnten, um einfache Abfragen zu ermöglichen. Dies ist im aktuellen Stand des MII-Modells entsprechend abgebildet.
+- Es bestehe ein Bedarf, dass Kontakte (auch Versorgungsstellen- nach Einrichtungskontakt) miteinander verknüpft werden könnten, um einfache Abfragen zu ermöglichen. Dies ist im aktuellen Stand des MII-Modells entsprechend abgebildet.
 
 #### Ziel bis April 2027
 
@@ -192,7 +192,7 @@ Hierzu gehören insbesondere:
    - Tendenz (aus 1. und 2. AG): ambulante Fälle im Scope; MVZ out of Scope.
 - Wo verläuft die fachliche Grenze zwischen Krankenhausversorgung und anderen Versorgungsformen?
 - Soll das Encounter-Modell auch ambulante Krankenhausstrukturen und MVZ-Kontexte explizit berücksichtigen?
-   - Denkbar und sinnvoll erscheint, dass auch MVZ-Kontexte "berücksichtigt" werden, aber explizit *nicht* als Elemente, die von ISiK als Schnittstellen abzudecken sind, sondern als bewusste Grenzziehung und Problemhinweis; so wäre es sinnvoll klar zu kennzeichnen in welchen Fällen (Journeys) Patientendaten nicht über ISiK abrufbar wären in einem Krankenhaus, sofern sie in einem MVZ erfasst werden.
+   - Denkbar und sinnvoll erscheint, dass auch MVZ-Kontexte "berücksichtigt" werden, aber explizit *nicht* als Elemente, die von ISiK als Schnittstellen abzudecken sind, sondern als bewusste Grenzziehung und Problemhinweis; so wäre es sinnvoll, klar zu kennzeichnen, in welchen Fällen (Journeys) Patientendaten in einem Krankenhaus nicht über ISiK abrufbar wären, sofern sie in einem MVZ erfasst werden.
 - Reicht das bestehende Modell aus oder entstehen zusätzliche Anforderungen an Encounter, Account oder EpisodeOfCare?
 
 #### Ziel bis April 2027
@@ -201,8 +201,8 @@ Festlegung des fachlichen Geltungsbereichs des ISiK-Fallmodells als Grundlage f�
 
 ## Fachliche Problemstellungen
 
-Ein Grundsatzproblem für ein fachliches Modell zum Kontakt im Kontext von ISiK besteht darin zu klären, welche Abfragen überhaupt über einen Fallbezug, vielmehr als über einen ausschließlichen Patientenbezug zu stellen sind (analog für Nachrichten). 
-Dieses Grundsatzproblem ließe sich auch entlang der Domänen ([FHIR Ressources - hier Modules](https://www.hl7.org/fhir/index.html)) systematisieren; d.h. es sollte ermittelt werden, für welche typischen Abfragen aus den Domänen der Administration, klinische Kerndaten und Behandlungsprozesse, Medikation (Verordnungen, Abgaben und Verabreichungen), Diagnosen sowie Abrechnung ein Fallbezug gegenüber einem reinen Patientenbezug zu bevorzugen ist.
+Ein Grundsatzproblem für ein fachliches Modell zum Kontakt im Kontext von ISiK besteht darin zu klären, welche Abfragen überhaupt über einen Fallbezug statt über einen ausschließlichen Patientenbezug zu stellen sind (analog für Nachrichten).
+Dieses Grundsatzproblem ließe sich auch entlang der Domänen ([FHIR Resources - hier Modules](https://www.hl7.org/fhir/index.html)) systematisieren; d.h. es sollte ermittelt werden, für welche typischen Abfragen aus den Domänen Administration, klinische Kerndaten und Behandlungsprozesse, Medikation (Verordnungen, Abgaben und Verabreichungen), Diagnosen sowie Abrechnung ein Fallbezug gegenüber einem reinen Patientenbezug zu bevorzugen ist.
 
 Diese Fragestellung lässt sich auch auf die Problembereiche der folgenden spezifischeren, fachlichen Fragestellungen übertragen.
 
@@ -225,9 +225,9 @@ Das Modell soll sicherstellen, dass zusätzliche Kontakte nicht fälschlich als 
 
 #### Hinweis
 
-Sofern es um die Referenzierung zwischen Kontaktebenen geht, sollte ein Fachkonzept die Heterogeneität der Quellsysteme mitbedenken und in diesem Sinne eine geeignete Form der Flexibilität in der Ausgestaltung der Ebenen und Referenzen vorsehen. Dabei sollten insbesondere Abfrage-Mechanismen erörtert werden, die unterschiedliche Arten der Referenz-Varianten unterstützen.
+Sofern es um die Referenzierung zwischen Kontaktebenen geht, sollte ein Fachkonzept die Heterogenität der Quellsysteme mitbedenken und in diesem Sinne eine geeignete Form der Flexibilität in der Ausgestaltung der Ebenen und Referenzen vorsehen. Dabei sollten insbesondere Abfrage-Mechanismen erörtert werden, die unterschiedliche Arten der Referenz-Varianten unterstützen.
 
-Vgl. dazu auch Ergebnisse des Workshops im Rahmen der [FHIR Terminology and COmmunity Days](https://github.com/gematik/workshop-isik-encounter-cologne-2026/blob/main/output.md). Hier wurden einige Fragen im Sinne einer Szenarien-basierten Problemanalyse weiter konkretisiert; auch diese Analysen sollten im ZUge der weiteren fachlichen Ausarbeitung ggf. erneut zu Rate gezogen werden.
+Vgl. dazu auch Ergebnisse des Workshops im Rahmen der [FHIR Terminology and Community Days](https://github.com/gematik/workshop-isik-encounter-cologne-2026/blob/main/output.md). Hier wurden einige Fragen im Sinne einer Szenarien-basierten Problemanalyse weiter konkretisiert; auch diese Analysen sollten im Zuge der weiteren fachlichen Ausarbeitung ggf. erneut zu Rate gezogen werden.
 
 ### Wiederaufnahme
 
@@ -254,7 +254,7 @@ Klärung der Modellierung organisatorischer (und ggf. auch physischer) Bewegunge
 
 #### Zu klärende Fragen
 
-- Wie wird "Bewegung" verstanden? Ggf. nicht zu verwechseln mit Fachteilungswechsel (Orberbegriff und Spezialfall?).
+- Wie wird "Bewegung" verstanden? Ggf. nicht zu verwechseln mit Fachabteilungswechsel (Oberbegriff und Spezialfall?).
 - Auf welcher Ebene werden Locations geführt?
 - Wie wird ein Fachabteilungswechsel ohne Bettwechsel modelliert?
 - Welche Auswirkungen ergeben sich durch EncounterHistory in FHIR R5/R6?
@@ -265,7 +265,7 @@ Eine konsistente und nachvollziehbare Modellierung von fachlicher Zuständigkeit
 
 #### Hinweis
 
-Da die Zuständigkeit mehrere Organisationen - sowohl für einen Patienten, als auch für einen Standort - in bestimmten Fällen die Regel sein sollten (z.B. Tumorboard mit resultierenden, parallelen Versorgungsabläufen zwischen Onkologie und Radiologie), sollte in diesem Kontext auch due mögliche Polyhierarchie zwischen Standorten und Organisationen im Kontext des Patientenkontakts bedacht werden.
+Da die Zuständigkeit mehrerer Organisationen - sowohl für einen Patienten als auch für einen Standort - in bestimmten Fällen die Regel sein sollte (z.B. Tumorboard mit resultierenden, parallelen Versorgungsabläufen zwischen Onkologie und Radiologie), sollte in diesem Kontext auch die mögliche Polyhierarchie zwischen Standorten und Organisationen im Kontext des Patientenkontakts bedacht werden.
 
 ### Diagnosen
 
@@ -390,7 +390,7 @@ Aber potentiell auch:
 
 #### Hinweis
 
-Zugleich sollte in Erwägung gezogen werden, dass im Sinne einer Implementierbarkeit, die der Heterogeneität der Quellsysteme Rechnung trägt, bestimmte Vorgaben (z.B. Referenzen zwischen Ecnounter-EBenen, bzw. Diagnosen zu bestimmter Kontaktebene) nicht unnötig spezifisch sein sollten; vielmehr Wiederauffindbarkeit ggf. über geeignete Abfragemechanismen (statt über detaillierte Profil-Constraints) hergestellt werden sollte.
+Zugleich sollte in Erwägung gezogen werden, dass im Sinne einer Implementierbarkeit, die der Heterogenität der Quellsysteme Rechnung trägt, bestimmte Vorgaben (z.B. Referenzen zwischen Encounter-Ebenen bzw. Diagnosen zu bestimmter Kontaktebene) nicht unnötig spezifisch sein sollten; vielmehr sollte die Wiederauffindbarkeit ggf. über geeignete Abfragemechanismen (statt über detaillierte Profil-Constraints) hergestellt werden.
 
 ### partOf und Hierarchien
 
@@ -413,9 +413,9 @@ Die Arbeiten konzentrieren sich auf drei übergreifende Architekturfragen:
 
 1. Soll EpisodeOfCare künftig als eigenes Konzept zur Abbildung medizinischer Versorgungsepisoden Bestandteil von ISiK werden?
    - Abgelehnt: Nein, EpisodeOfCare wird nach dem Stand der Diskussion der 1. "AG Encounter" vom 10.9.2026 zunächst nicht weiterverfolgt.
-3. Welche langfristige Rolle soll der Einrichtungskontakt innerhalb des ISiK-Fallmodells neben dem Account einnehmen?
-   - Tendenz: Fürsprache zur Kontaktebene "Einrichtungskontakt" durch Vertreter von Software-Herstellern und MII-Vertretern (2. AG)
-4. Welchen fachlichen Geltungsbereich soll das ISiK-Fallmodell künftig abdecken, insbesondere hinsichtlich MVZs, ambulanter Krankenhausversorgung und sektorübergreifender Versorgungskontexte?
-   Tendenz: ambulante Fälle in Scope; MVZs out of Scope (2. AG; letzteres insbesondere durch DKG Vertreter geäußert)
+2. Welche langfristige Rolle soll der Einrichtungskontakt innerhalb des ISiK-Fallmodells neben dem Account einnehmen?
+   - Tendenz: Fürsprache zur Kontaktebene "Einrichtungskontakt" durch Vertreter von Software-Herstellern und MII-Vertreter (2. AG)
+3. Welchen fachlichen Geltungsbereich soll das ISiK-Fallmodell künftig abdecken, insbesondere hinsichtlich MVZs, ambulanter Krankenhausversorgung und sektorübergreifender Versorgungskontexte?
+   - Tendenz: ambulante Fälle in Scope; MVZs out of Scope (2. AG; Letzteres insbesondere durch DKG-Vertreter geäußert)
 
 Von der Beantwortung dieser drei Fragen hängen wesentliche Teile der zukünftigen Encounter-Modellierung und der Weiterentwicklung des ISiK-Fallkonzepts ab. Insbesondere die Detailfragen zu Wiederaufnahmen, Diagnosen, Hierarchien, Profilstruktur, Locations und Fallakten können erst auf Basis dieser strategischen Entscheidungen abschließend spezifiziert werden.
