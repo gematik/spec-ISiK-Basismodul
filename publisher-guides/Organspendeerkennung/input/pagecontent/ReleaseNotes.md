@@ -5,6 +5,7 @@ Im Rahmen der ISiK-Veröffentlichungen wird das [Semantic Versioning](https://se
 Datum: tbd
 
 * `documentation` Update des Sequenzdiagramms. Suche nach allen Stationen wurde korrigiert https://github.com/gematik/spec-ISiK-Basismodul/pull/1296
+* `fix` Slice `Loinc` in `valueCodeableConcept.coding` der Profile `MII_PR_ICU_Untersuchung_Pupillenlichtreaktion_Direkt`, `MII_PR_ICU_Untersuchung_Pupillenlichtreaktion_Indirekt` und `MII_PR_ICU_Untersuchung_Pupillenform` um Pattern auf das Code-System LOINC ergänzt, damit LOINC-Codings auch ohne Terminologie-Server dem Slice zugeordnet werden (PTDATA-2501)
 
 ### Version 6.0.0
 
