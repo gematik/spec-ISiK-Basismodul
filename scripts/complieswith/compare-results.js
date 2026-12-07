@@ -47,18 +47,21 @@ const RESULT_VERSION = 2;
  * @param {object} params.meta runId, runUrl, commit, timestamp, validatorUrl, dependencies
  */
 function buildCompactResult({ entries, meta }) {
-  const pairs = [];
-  const seen = new Set();
+  // Mehrere Einträge können auf dasselbe Paar fallen (z. B. "Unbekanntes Profil"
+  // aus verschiedenen Log-Sektionen); ihre Einzelmeldungen werden addiert.
+  const pairsByKey = new Map();
   for (const entry of Array.isArray(entries) ? entries : []) {
     const profile = String(entry.profile || '');
     const comparedProfile = String(entry.comparedProfile || '');
     const key = pairKey(profile, comparedProfile);
-    if (seen.has(key)) {
+    const existing = pairsByKey.get(key);
+    if (existing) {
+      existing[2] += countIssues(entry);
       continue;
     }
-    seen.add(key);
-    pairs.push([profile, comparedProfile, countIssues(entry)]);
+    pairsByKey.set(key, [profile, comparedProfile, countIssues(entry)]);
   }
+  const pairs = [...pairsByKey.values()];
   pairs.sort((a, b) => pairKey(a[0], a[1]).localeCompare(pairKey(b[0], b[1]), 'de'));
 
   return {
@@ -75,8 +78,9 @@ function buildCompactResult({ entries, meta }) {
 
 /**
  * Zahl der Einzelmeldungen eines Eintrags. Bevorzugt das Feld "issues"
- * (Parser ab PTDATA-2517), sonst die "slice ..."-Detailzeilen älterer
- * validation-details.json. Ein Eintrag steht für mindestens eine Meldung.
+ * (Parser ab PTDATA-2517, liefert je Eintrag mindestens eine Meldung), sonst
+ * die "slice ..."-Detailzeilen älterer validation-details.json. Ein Eintrag
+ * steht für mindestens eine Meldung.
  */
 function countIssues(entry) {
   if (entry && Array.isArray(entry.issues)) {

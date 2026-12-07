@@ -69,7 +69,7 @@ function resultWithCounts(pairs, meta = {}) {
 
 test('buildCompactResult: ein Paar je (Profil, Zielprofil), sortiert, ohne Details', () => {
   const r = result([[D, MII_COND], [D, EU_COND], [D, EU_COND]]);
-  assert.deepEqual(r.pairs, [[D, EU_COND, 1], [D, MII_COND, 1]]);
+  assert.deepEqual(r.pairs, [[D, EU_COND, 2], [D, MII_COND, 1]]);
   assert.equal(r.commit, 'abcdef1234567890');
   assert.equal(JSON.stringify(r).includes('details'), false);
 });
@@ -157,6 +157,12 @@ test('countIssues: issues bevorzugt, sonst slice-Detailzeilen, mindestens 1', ()
   assert.equal(countIssues({ details: ['slice error: a', 'slice warn: b', 'Zuordnung nicht eindeutig'] }), 2);
   assert.equal(countIssues({ details: ['Keine zusätzlichen Detailzeilen im Validator-Log gefunden.'] }), 1);
   assert.equal(countIssues({}), 1);
+});
+
+test('buildCompactResult: Einträge desselben Paars (z. B. Unbekanntes Profil) addieren ihre Einzelmeldungen', () => {
+  const r = resultWithCounts([['Unbekanntes Profil', EU_COND, 3], ['Unbekanntes Profil', EU_COND, 4]]);
+  assert.deepEqual(r.pairs, [['Unbekanntes Profil', EU_COND, 7]]);
+  assert.equal(totalIssueCount(r), 7);
 });
 
 test('buildCompactResult: Zahl der Einzelmeldungen je Paar, Summe über totalIssueCount', () => {

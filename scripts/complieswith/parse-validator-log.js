@@ -47,9 +47,13 @@ const COMPLIES_WITH_PATTERN = /Error @ StructureDefinition: This profile does no
 const ISSUE_LINE_PATTERN = /^slice (error|warn|warning|info|information):\s*(.*)$/;
 // Elementpfade, die der Meldungstext selbst enthält.
 const PATH_IN_TEXT_PATTERNS = [
+  // Präfix der Sammelzeile, falls sie ohne slice-Zeilen als Meldung dient
+  /^at (\S+?): /,
   /\bon the path (\S+)/,
   /^Mismatch in slicing(?: rules)? at (\S+?):?(?=\s)/,
 ];
+// Meldungstext, wenn das Log zu einem Eintrag weder slice-Zeilen noch Sammeltext enthält.
+const NO_DETAIL_TEXT = 'This profile does not comply with the claimed profile (no further details in the validator log)';
 // Jede Validator-Meldung beginnt (eingerückt) mit Severity und "@". Eine solche
 // Zeile beendet die Detail-Sammlung des vorherigen Eintrags.
 const MESSAGE_START_PATTERN = /^\s*(Error|Warning|Information|Fatal)\s+@/;
@@ -202,7 +206,9 @@ function parseCompliesWithEntries(content, claimIndex) {
  * Quelle sind die "slice error:"-Zeilen. Den Pfad liefert die Sammelzeile
  * ("... because: ..., at Condition.bodySite: <Text>, ..."); steht er dort nicht,
  * wird er aus dem Meldungstext gelesen ("on the path X", "Mismatch in slicing [rules] at X:").
- * Ohne Detailzeilen gilt die Sammelzeile als eine Meldung.
+ * Ohne Detailzeilen gilt die Sammelzeile als eine Meldung; fehlt auch sie,
+ * steht eine Meldung ohne Pfad für den Eintrag. So ergibt jeder Eintrag
+ * mindestens eine Meldung, wie countIssues in compare-results.js zählt.
  *
  * @param {string[]} details Detailzeilen des Eintrags
  * @param {string} aggregateText Text nach "because:" in der Sammelzeile
@@ -223,8 +229,10 @@ function buildIssues(details, aggregateText) {
       text,
     });
   }
-  if (issues.length === 0 && aggregateText) {
-    issues.push({ severity: 'error', path: pathFromText(aggregateText), text: aggregateText });
+  if (issues.length === 0) {
+    issues.push(aggregateText
+      ? { severity: 'error', path: pathFromText(aggregateText), text: aggregateText }
+      : { severity: 'error', path: null, text: NO_DETAIL_TEXT });
   }
   return issues;
 }

@@ -186,6 +186,12 @@ das 50 von 281 Einzelmeldungen: Warnungen zu nicht expandierbaren ValueSets (sie
 der Sammelzeile) und Constraints der EU-Lab-Paare, denen der Validator kein `at <Pfad>:` voranstellt.
 `validation-details.json` enthält zusätzlich die Summen `issueCount` und `issuesWithoutPath`.
 
+Fehlen zu einem Eintrag die `slice`-Zeilen, gilt die Sammelzeile als eine Meldung (Pfad aus einem
+führenden `at <Pfad>: ` oder aus dem Text); fehlt auch sie, steht eine Meldung ohne Pfad für den
+Eintrag. Jeder Eintrag zählt damit mindestens eine Einzelmeldung, in `validation-details.json` wie
+im Report. Fallen mehrere Einträge auf dasselbe Paar (etwa „Unbekanntes Profil“ aus verschiedenen
+Log-Sektionen), werden ihre Einzelmeldungen addiert.
+
 Der Test `parse-validator-log.test.js` belegt dieses Verhalten ohne CI-Lauf anhand eines
 eingecheckten Rohlog-Ausschnitts (`fixtures/validation-raw.multi-violation.log`, vier Sektionen
 mit 2/5/0/2 Verstößen, 66 Einzelmeldungen), einschließlich der Elementpfade mit und ohne Pfad.

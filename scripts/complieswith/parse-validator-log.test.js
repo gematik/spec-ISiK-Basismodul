@@ -193,7 +193,17 @@ test('buildIssues: ohne slice-Zeilen gilt die Sammelzeile als eine Meldung', () 
   const issues = buildIssues([], "The min value of '0' on the path X.y does not comply with the value '1' from the claimed profile");
   assert.equal(issues.length, 1);
   assert.equal(issues[0].path, 'X.y');
-  assert.deepEqual(buildIssues([], ''), []);
+  assert.deepEqual(buildIssues([], ''), [{
+    severity: 'error',
+    path: null,
+    text: 'This profile does not comply with the claimed profile (no further details in the validator log)',
+  }]);
+});
+
+test('buildIssues: ohne slice-Zeilen Pfad aus dem Präfix "at X:" der Sammelzeile', () => {
+  const issues = buildIssues([], "at Condition.bodySite: The constraint 'c' is defined in the claimed profile, but missing");
+  assert.equal(issues.length, 1);
+  assert.equal(issues[0].path, 'Condition.bodySite');
 });
 
 test('buildIssues: Pfad aus "Mismatch in slicing rules at X:"', () => {
