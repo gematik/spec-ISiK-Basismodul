@@ -118,10 +118,7 @@ Die Rückübermittlung von [FormularDaten](StructureDefinition-ISiKFormularDaten
 {% include formDatRueckuebermittlung.svg %}
 </div>
 
-Das Bundle für die Rückübermittlung MUSS dem Profil [ISiKBerichtBundle](StructureDefinition-ISiKBerichtBundle.html) entsprechen.
-
-**Hinweis zum Bundle-Profil:**
-In früheren Fassungen dieses Leitfadens wurde an dieser Stelle das Profil `FormularDatenRueckuebermittlungBundle` gefordert. Dieses Profil ist nicht Bestandteil der veröffentlichten Spezifikation und kann daher nicht für die Validierung herangezogen werden. Die nachfolgend beschriebenen formularspezifischen Inhalte des Bundles sind entsprechend nicht durch ein eigenes Profil formal abgesichert.
+Das Bundle für die Rückübermittlung MUSS folgendem Profil entsprechen: [FormularDatenRueckuebermittlungBundle](StructureDefinition-FormularDatenRueckuebermittlungBundle.html)
 
 Das Bundle soll neben den üblichen Bestandteilen eines ISiKBerichtBundles (Composition, Patient, Encounter) zusätzlich enthalten:
 
