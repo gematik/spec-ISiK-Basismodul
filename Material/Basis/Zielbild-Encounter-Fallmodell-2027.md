@@ -3,7 +3,7 @@
 
 Status: Diskussionsentwurf (laufende Fortschreibung)
 
-Letzte Änderung: 2.12.2026
+Letzte Änderung: 7.12.2026
 
 Dieses Dokument beschreibt identifizierte Fragestellungen und ein mögliches Zielbild für die Weiterentwicklung des ISiK Kontakt- (Encounter) und Fallmodells bis April 2027. Es handelt sich nicht um eine beschlossene Fachspezifikation.
 
@@ -21,7 +21,7 @@ Dabei geht es nicht nur um einzelne Modellierungsdetails, sondern zunehmend um d
 
 Dieses Dokument beschreibt die Themenfelder, die bis April 2027 untersucht und entschieden werden sollen, sowie ein realistisches Vorgehensmodell für die Weiterentwicklung.
 
-## Nicht verhandelbare Tatsache
+## Grundannahmen
 
 Folgende Grundannahmen gelten zunächst als gesetzt und sollen im Rahmen dieser Arbeiten nicht erneut grundsätzlich diskutiert werden:
 
@@ -163,8 +163,7 @@ Langfristig alternative Modellierungsansätze verfolgt werden sollen.
 
 #### Bedeutung für die weitere Arbeit
 
-Die Klärung dieser Frage beeinflusst unmittelbar:
-
+Die Klärung der o.g. Fragen und die Optionen beeinflussen:
 - Encounter-Hierarchien
 - partOf-Regeln
 - Profilstruktur
@@ -193,7 +192,7 @@ Hierzu gehören insbesondere:
    - Tendenz (aus 1. und 2. AG): ambulante Fälle im Scope; MVZ out of Scope.
 - Wo verläuft die fachliche Grenze zwischen Krankenhausversorgung und anderen Versorgungsformen?
 - Soll das Encounter-Modell auch ambulante Krankenhausstrukturen und MVZ-Kontexte explizit berücksichtigen?
-   - s.o.
+   - Denkbar und sinnvoll erscheint, dass auch MVZ-Kontexte "berücksichtigt" werden, aber explizit *nicht* als Elemente, die von ISiK als Schnittstellen abzudecken sind, sondern als bewusste Grenzziehung und Problemhinweis; so wäre es sinnvoll klar zu kennzeichnen in welchen Fällen (Journeys) Patientendaten nicht über ISiK abrufbar wären in einem Krankenhaus, sofern sie in einem MVZ erfasst werden.
 - Reicht das bestehende Modell aus oder entstehen zusätzliche Anforderungen an Encounter, Account oder EpisodeOfCare?
 
 #### Ziel bis April 2027
@@ -201,6 +200,11 @@ Hierzu gehören insbesondere:
 Festlegung des fachlichen Geltungsbereichs des ISiK-Fallmodells als Grundlage für alle weiteren Modellierungsentscheidungen.
 
 ## Fachliche Problemstellungen
+
+Ein Grundsatzproblem für ein fachliches Modell zum Kontakt im Kontext von ISiK besteht darin zu klären, welche Abfragen überhaupt über einen Fallbezug, vielmehr als über einen ausschließlichen Patientenbezug zu stellen sind (analog für Nachrichten). 
+Dieses Grundsatzproblem ließe sich auch entlang der Domänen ([FHIR Ressources - hier Modules](https://www.hl7.org/fhir/index.html)) systematisieren; d.h. es sollte ermittelt werden, für welche typischen Abfragen aus den Domänen der Administration, klinische Kerndaten und Behandlungsprozesse, Medikation (Verordnungen, Abgaben und Verabreichungen), Diagnosen sowie Abrechnung ein Fallbezug gegenüber einem reinen Patientenbezug zu bevorzugen ist.
+
+Diese Fragestellung lässt sich auch auf die Problembereiche der folgenden spezifischeren, fachlichen Fragestellungen übertragen.
 
 ### Ambulantes Konsil bzw. Notaufnahme während stationärem Aufenthalt
 
@@ -215,9 +219,15 @@ Klärung der Modellierung von Versorgungssituationen (anhand von Szenarien), in 
 - Wie wird die Gesamtverweildauer bestimmt?
 - Wie werden Konsile und Notaufnahmekontakte eingeordnet?
 
-#### Zielbild
+## Zielbild
 
 Das Modell soll sicherstellen, dass zusätzliche Kontakte nicht fälschlich als Wechsel der Fallart (stationär → ambulant) interpretiert werden.
+
+#### Hinweis
+
+Sofern es um die Referenzierung zwischen Kontaktebenen geht, sollte ein Fachkonzept die Heterogeneität der Quellsysteme mitbedenken und in diesem Sinne eine geeignete Form der Flexibilität in der Ausgestaltung der Ebenen und Referenzen vorsehen. Dabei sollten insbesondere Abfrage-Mechanismen erörtert werden, die unterschiedliche Arten der Referenz-Varianten unterstützen.
+
+Vgl. dazu auch Ergebnisse des Workshops im Rahmen der [FHIR Terminology and COmmunity Days](https://github.com/gematik/workshop-isik-encounter-cologne-2026/blob/main/output.md). Hier wurden einige Fragen im Sinne einer Szenarien-basierten Problemanalyse weiter konkretisiert; auch diese Analysen sollten im ZUge der weiteren fachlichen Ausarbeitung ggf. erneut zu Rate gezogen werden.
 
 ### Wiederaufnahme
 
@@ -244,6 +254,7 @@ Klärung der Modellierung organisatorischer (und ggf. auch physischer) Bewegunge
 
 #### Zu klärende Fragen
 
+- Wie wird "Bewegung" verstanden? Ggf. nicht zu verwechseln mit Fachteilungswechsel (Orberbegriff und Spezialfall?).
 - Auf welcher Ebene werden Locations geführt?
 - Wie wird ein Fachabteilungswechsel ohne Bettwechsel modelliert?
 - Welche Auswirkungen ergeben sich durch EncounterHistory in FHIR R5/R6?
@@ -251,6 +262,10 @@ Klärung der Modellierung organisatorischer (und ggf. auch physischer) Bewegunge
 #### Zielbild
 
 Eine konsistente und nachvollziehbare Modellierung von fachlicher Zuständigkeit und physischem Aufenthaltsort (ggf. unter Berücksichtigung von R5/R6).
+
+#### Hinweis
+
+Da die Zuständigkeit mehrere Organisationen - sowohl für einen Patienten, als auch für einen Standort - in bestimmten Fällen die Regel sein sollten (z.B. Tumorboard mit resultierenden, parallelen Versorgungsabläufen zwischen Onkologie und Radiologie), sollte in diesem Kontext auch due mögliche Polyhierarchie zwischen Standorten und Organisationen im Kontext des Patientenkontakts bedacht werden.
 
 ### Diagnosen
 
@@ -372,6 +387,10 @@ Insbesondere zu prüfen:
 Aber potentiell auch:
 - Prozeduren
 - Vitalzeichen
+
+#### Hinweis
+
+Zugleich sollte in Erwägung gezogen werden, dass im Sinne einer Implementierbarkeit, die der Heterogeneität der Quellsysteme Rechnung trägt, bestimmte Vorgaben (z.B. Referenzen zwischen Ecnounter-EBenen, bzw. Diagnosen zu bestimmter Kontaktebene) nicht unnötig spezifisch sein sollten; vielmehr Wiederauffindbarkeit ggf. über geeignete Abfragemechanismen (statt über detaillierte Profil-Constraints) hergestellt werden sollte.
 
 ### partOf und Hierarchien
 
