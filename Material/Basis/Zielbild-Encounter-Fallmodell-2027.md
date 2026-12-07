@@ -208,7 +208,7 @@ Beispiel für den Nutzen eines Kontakt-Bezugs: Abfrage standortspezifischer Date
 
 Diese Fragestellung lässt sich auch auf die Problembereiche der folgenden spezifischeren, fachlichen Fragestellungen übertragen.
 
-Hintergrund dazu ist, dass in ISiK aus der Perspektive einer möglichst umfassenden Auffindbarkeit von Informationen (insbesondere einer guten richtig-positiv Rate / Recall) i.d.R. eine Patienten- (und nicht Kontakt-) basierte für das Abrufen klinische Sachverhalte als geeignet erscheint.
+Hintergrund dazu ist, dass in ISiK aus der Perspektive einer möglichst umfassenden Auffindbarkeit von Informationen (insbesondere einer hohen Richtig-positiv-Rate / eines hohen Recalls) i.d.R. eine patientenbasierte (und nicht kontaktbasierte) Abfrage für das Abrufen klinischer Sachverhalte als geeignet erscheint.
 
 ### Ambulantes Konsil bzw. Notaufnahme während stationärem Aufenthalt
 
@@ -223,7 +223,7 @@ Klärung der Modellierung von Versorgungssituationen (anhand von Szenarien), in 
 - Wie wird die Gesamtverweildauer bestimmt?
 - Wie werden Konsile und Notaufnahmekontakte eingeordnet?
 
-## Zielbild
+#### Zielbild
 
 Das Modell soll sicherstellen, dass zusätzliche Kontakte nicht fälschlich als Wechsel der Fallart (stationär → ambulant) interpretiert werden.
 
