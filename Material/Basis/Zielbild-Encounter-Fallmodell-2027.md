@@ -3,7 +3,7 @@
 
 Status: Diskussionsentwurf (laufende Fortschreibung)
 
-Letzte Änderung: 22.10.2026
+Letzte Änderung: 2.12.2026
 
 Dieses Dokument beschreibt identifizierte Fragestellungen und ein mögliches Zielbild für die Weiterentwicklung des ISiK Kontakt- (Encounter) und Fallmodells bis April 2027. Es handelt sich nicht um eine beschlossene Fachspezifikation.
 
@@ -29,6 +29,7 @@ Folgende Grundannahmen gelten zunächst als gesetzt und sollen im Rahmen dieser 
 - Die im deutschen Krankenhauswesen verwendete Fallnummer ist eine Abrechnungsnummer.
 - Die Fallnummer wird über den Account repräsentiert und umfasst regelmäßig mehrere Encounter.
 - Eine Fallnummer darf nicht als `Encounter.identifier` verwendet werden.
+   - Revision und erneute Prüfung nötig: Mit einer potentiellen Einführung des Einrichtungskontakt wird diese Annahme in dieser absoluten Form in Frage gestellt (Hintergrund: 2. AG Encounter - s.u.).
 - Die grundlegende Orientierung am bestehenden ISiK-6-Fallmodell bleibt erhalten.
 
 ## Strategische Grundsatzfragen
@@ -84,8 +85,8 @@ Es soll entschieden werden,
 Basierend auf Diskussionen mit der Industrie, Krankenhäusern und der MII wurde die Entscheidung getroffen, die EpisodeOfCare zunächst nicht in ISiK Aufzunehmen. 
 
 Gründe:
-- Die Strukturierung nach Versorgungsepisoden wird in Krankenhäusern aktuell nicht gelebt
-- Es gibt nur eine einzelne Interessensbekundung zu einem entsprechenden Profil von Seiten eines Krankenhauses und sonst keine konkrete Bedarfsmeldung von Herstellern oder Krankenhäusern
+- Die Strukturierung nach Versorgungsepisoden wird in Krankenhäusern aktuell nicht gelebt.
+- Es gibt eine einzelne Interessensbekundung zu einem entsprechenden Profil von Seiten eines Krankenhauskonzerns und sonst keine konkrete Bedarfsmeldung von Herstellern oder Krankenhäusern.
 
 ### 2. Rolle des Einrichtungskontakts
 
@@ -104,13 +105,41 @@ Während Abteilungskontakte und Versorgungsstellenkontakte einen unmittelbar nac
 
 Dabei handelt es sich ausdrücklich nicht um eine Kritik an bestehenden Implementierungen oder bisherigen ISiK-Versionen. Vielmehr soll überprüft werden, ob die fachliche Bedeutung des Einrichtungskontakts ausreichend klar definiert ist und langfristig spezifikatorisch begründet werden kann.
 
+#### Arbeitsdefinition des Einrichtungskontakts
+
+Laut MII handelt es sich bei dem Einrichtungskontakt um einen "Kontakt auf oberster Ebene, der den gesamten Aufenthalt/Besuch in einer Gesundheitseinrichtung repräsentiert". (Quelle: MII, https://medizininformatik-initiative.github.io/kerndatensatz-basis/2027.0.0-ballot/de/StructureDefinition-mii-pr-fall-kontakt-gesundheitseinrichtung.html#kontakthierarchien-und-kontaktebenen) 
+
+Eine weitere Definition wurde der zuvor genannten gegenübergestellt: Der Kontakt mit der Typen-Ausprägung "Einrichtungskontakt" kann als Behandlungszusammenhang verstanden werden (von Aufnahme bis Entlassung), inklusive vor- und nachstationärer Kontakte. 
+
+In der 2. AG haben verschiedene Teilnehme darauf hingewiesen, dass im Fall der letzten Definition jedoch eine Abgrenzung zur EpisodeOfCare nötig sei.
+
+
 #### Fragestellungen
 
 - Welche Informationen gehören fachlich ausschließlich auf den Einrichtungskontakt?
 - Welche Informationen sind bereits über den Account ableitbar?
 - Welche Anwendungsfälle benötigen zwingend einen Einrichtungskontakt?
+   - Wiederaufnahme s.u.
 - Ist der Einrichtungskontakt für Fallakte, Berechtigungen und Suchstrategien erforderlich?
 - Ist der Einrichtungskontakt langfristig Bestandteil des fachlichen Zielmodells?
+
+#### Funktionen des Einrichtungskontakts
+
+
+Eine wesentliche Funktion des Einrichtungskontakts diene der Nachvollziehbarkeit von Wiederaufnahmen: 
+Ohne verschiedene Einrichtungskontakte sei es nicht möglich eine Wiederaufnahme als solche zu erkennen (Quelle: AG Encounter - 2. Sitzung)
+
+#### Weitere Hinweise rund um den Einrichtungskontakt (und weitere Kontaktebenen)
+
+Folgende Hinweise stellen Diskussionsstände dar und sind keine angenommenen Änderungsvorschläge.
+
+Hinweise aus AG Encounter - 2. Sitzung: 
+- Eine Definition des **Einrichtungskontakts als Behandlungsfall (von Aufnahme bis Entlassung), inklusive vor- und nachstätionärer Kontakte** sei sinnvoll (Hinweis zur möglichen Überarbeitung der o.g. Begriffsdefinition).
+- Die Fallnummer als `Encounter.identifier` solle nicht verboten werden; diese sei in vielen Quellsystemen identisch und diese schließe eine Verwendung für den Account nicht per se aus.
+   - CAVE: der Ausschluss einer Fallnummer als Encounter.identifier war als "nicht verhandelbare Tatsache" postuliert worden (s.o.). Eine Prüfung bleibt hier in jedem Fall notwendig.
+- In einem KIS würden **ambulante Besuche als Versorgungsstellenkontakt** dokumentiert (betrifft auch "Geltungsbereich" - s.u.). Zugleich gebe es ambulante Fälle, die lange aufblieben (über Abrechnungsperiode hinaus). Zugleich sei die Semantik von Versorgungsstellenkontakten unklar.
+- *Organization* und *Location* (FHIR-Ressourcen) müssten bei der Debatte berücksichtigt werden.
+- Es sei ein Bedarf, dass Kontakte (auch Versorgungsstellen- nach Einrichtungskontakt) miteinander verknüpft werden könnten, um einfache Abfragen zu ermöglichen. Dies ist im aktuellen Stand des MII-Modells entsprechend abgebildet.
 
 #### Ziel bis April 2027
 
@@ -161,8 +190,10 @@ Hierzu gehören insbesondere:
 #### Fragestellungen
 
 - Welche Versorgungsformen sollen durch das ISiK-Fallmodell grundsätzlich adressiert werden?
+   - Tendenz (aus 1. und 2. AG): ambulante Fälle im Scope; MVZ out of Scope.
 - Wo verläuft die fachliche Grenze zwischen Krankenhausversorgung und anderen Versorgungsformen?
 - Soll das Encounter-Modell auch ambulante Krankenhausstrukturen und MVZ-Kontexte explizit berücksichtigen?
+   - s.o.
 - Reicht das bestehende Modell aus oder entstehen zusätzliche Anforderungen an Encounter, Account oder EpisodeOfCare?
 
 #### Ziel bis April 2027
@@ -209,7 +240,7 @@ ISiK soll eine konsistente und interoperable Empfehlung für Wiederaufnahmen ber
 
 #### Ziel
 
-Klärung der Modellierung organisatorischer und physischer Bewegungen innerhalb eines Aufenthaltes.
+Klärung der Modellierung organisatorischer (und ggf. auch physischer) Bewegungen innerhalb eines Aufenthaltes.
 
 #### Zu klärende Fragen
 
@@ -364,6 +395,8 @@ Die Arbeiten konzentrieren sich auf drei übergreifende Architekturfragen:
 1. Soll EpisodeOfCare künftig als eigenes Konzept zur Abbildung medizinischer Versorgungsepisoden Bestandteil von ISiK werden?
    - Abgelehnt: Nein, EpisodeOfCare wird nach dem Stand der Diskussion der 1. "AG Encounter" vom 10.9.2026 zunächst nicht weiterverfolgt.
 3. Welche langfristige Rolle soll der Einrichtungskontakt innerhalb des ISiK-Fallmodells neben dem Account einnehmen?
+   - Tendenz: Fürsprache zur Kontaktebene "Einrichtungskontakt" durch Vertreter von Software-Herstellern und MII-Vertretern (2. AG)
 4. Welchen fachlichen Geltungsbereich soll das ISiK-Fallmodell künftig abdecken, insbesondere hinsichtlich MVZs, ambulanter Krankenhausversorgung und sektorübergreifender Versorgungskontexte?
+   Tendenz: ambulante Fälle in Scope; MVZs out of Scope (2. AG; letzteres insbesondere durch DKG Vertreter geäußert)
 
 Von der Beantwortung dieser drei Fragen hängen wesentliche Teile der zukünftigen Encounter-Modellierung und der Weiterentwicklung des ISiK-Fallkonzepts ab. Insbesondere die Detailfragen zu Wiederaufnahmen, Diagnosen, Hierarchien, Profilstruktur, Locations und Fallakten können erst auf Basis dieser strategischen Entscheidungen abschließend spezifiziert werden.

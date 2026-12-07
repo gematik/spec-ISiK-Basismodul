@@ -15,6 +15,6 @@ Diese Rolle beschreibt verpflichtende Interaktionen zur Entgegennahme und der Ve
   * insert Expectation(#SHALL)  
   * mode = #consumer
   * profile = "https://gematik.de/fhir/isik/StructureDefinition/ISiKBerichtBundle"
-  * documentation = "Endpunkt zur Entgegennahme von Subsystem-Berichten in Form eines ISiKBerichtBundles. Weitere Hinweise siehe [BerichtSubsystem](https://gemspec.gematik.de/ig/fhir/isik/basis/6.0.0-rc1/StructureDefinition-ISiKBerichtSubSysteme.html)"
+  * documentation = "Endpunkt zur Entgegennahme von Subsystem-Berichten in Form eines ISiKBerichtBundles. Weitere Hinweise siehe [BerichtSubsystem](https://gemspec.gematik.de/ig/fhir/isik/basis/6.0.0/StructureDefinition-ISiKBerichtSubSysteme.html)"
 
 
