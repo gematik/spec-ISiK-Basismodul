@@ -201,10 +201,14 @@ Festlegung des fachlichen Geltungsbereichs des ISiK-Fallmodells als Grundlage f�
 
 ## Fachliche Problemstellungen
 
-Ein Grundsatzproblem für ein fachliches Modell zum Kontakt im Kontext von ISiK besteht darin zu klären, welche Abfragen überhaupt über einen Fallbezug statt über einen ausschließlichen Patientenbezug zu stellen sind (analog für Nachrichten).
-Dieses Grundsatzproblem ließe sich auch entlang der Domänen ([FHIR Resources - hier Modules](https://www.hl7.org/fhir/index.html)) systematisieren; d.h. es sollte ermittelt werden, für welche typischen Abfragen aus den Domänen Administration, klinische Kerndaten und Behandlungsprozesse, Medikation (Verordnungen, Abgaben und Verabreichungen), Diagnosen sowie Abrechnung ein Fallbezug gegenüber einem reinen Patientenbezug zu bevorzugen ist.
+Ein Grundsatzproblem für ein fachliches Modell zum Kontakt im Kontext von ISiK besteht darin zu klären, welche Abfragen überhaupt über einen Kontakt-Bezug statt über einen ausschließlichen Patientenbezug zu stellen sind (analog für Nachrichten).
+Dieses Grundsatzproblem ließe sich auch entlang der Domänen ([FHIR Resources - hier Modules](https://www.hl7.org/fhir/index.html)) systematisieren; d.h. es sollte ermittelt werden, für welche typischen Abfragen aus den Domänen Administration, klinische Kerndaten und Behandlungsprozesse, Medikation (Verordnungen, Abgaben und Verabreichungen), Diagnosen sowie Abrechnung ein Kontakt-Bezug gegenüber einem reinen Patientenbezug zu bevorzugen ist. 
+
+Beispiel für den Nutzen eines Kontakt-Bezugs: Abfrage standortspezifischer Daten und mit Kontakt-Bezug nach Status (z.B. "aktiv").
 
 Diese Fragestellung lässt sich auch auf die Problembereiche der folgenden spezifischeren, fachlichen Fragestellungen übertragen.
+
+Hintergrund dazu ist, dass in ISiK aus der Perspektive einer möglichst umfassenden Auffindbarkeit von Informationen (insbesondere einer guten richtig-positiv Rate / Recall) i.d.R. eine Patienten- (und nicht Kontakt-) basierte für das Abrufen klinische Sachverhalte als geeignet erscheint.
 
 ### Ambulantes Konsil bzw. Notaufnahme während stationärem Aufenthalt
 
