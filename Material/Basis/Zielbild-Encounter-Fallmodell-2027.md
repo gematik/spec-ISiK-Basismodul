@@ -1,5 +1,5 @@
 
-# Zielbild zur Weiterentwicklung des ISiK Kontaktmodell bis April 2027
+# Zielbild zur Weiterentwicklung des ISiK Kontaktmodells bis April 2027
 
 Status: Diskussionsentwurf (laufende Fortschreibung)
 
