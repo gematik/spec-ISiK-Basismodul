@@ -1,5 +1,5 @@
 
-# Zielbild zur Weiterentwicklung des ISiK Kontakt- und Fallmodells bis April 2027
+# Zielbild zur Weiterentwicklung des ISiK Kontaktmodell bis April 2027
 
 Status: Diskussionsentwurf (laufende Fortschreibung)
 
@@ -208,7 +208,8 @@ Beispiel für den Nutzen eines Kontakt-Bezugs: Abfrage standortspezifischer Date
 
 Diese Fragestellung lässt sich auch auf die Problembereiche der folgenden spezifischeren, fachlichen Fragestellungen übertragen.
 
-Hintergrund dazu ist, dass in ISiK aus der Perspektive einer möglichst umfassenden Auffindbarkeit von Informationen (insbesondere einer hohen Richtig-positiv-Rate / eines hohen Recalls) i.d.R. eine patientenbasierte (und nicht kontaktbasierte) Abfrage für das Abrufen klinischer Sachverhalte als geeignet erscheint.
+Hintergrund dazu ist, dass in ISiK aus der Perspektive einer möglichst umfassenden Auffindbarkeit von Informationen (insbesondere einer hohen Richtig-positiv-Rate / eines hohen Recalls) i.d.R. eine patientenbasierte (und nicht kontaktbasierte) Abfrage für das Abrufen klinischer Sachverhalte als geeignet erscheint.
+
 
 ### Ambulantes Konsil bzw. Notaufnahme während stationärem Aufenthalt
 
@@ -223,7 +224,8 @@ Klärung der Modellierung von Versorgungssituationen (anhand von Szenarien), in 
 - Wie wird die Gesamtverweildauer bestimmt?
 - Wie werden Konsile und Notaufnahmekontakte eingeordnet?
 
-#### Zielbild
+#### Zielbild
+
 
 Das Modell soll sicherstellen, dass zusätzliche Kontakte nicht fälschlich als Wechsel der Fallart (stationär → ambulant) interpretiert werden.
 
