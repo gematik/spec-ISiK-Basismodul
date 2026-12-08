@@ -27,6 +27,8 @@
  *
  * Schlüssel ist das Paar (ISiK-Profil, Zielprofil). Je Paar: neu / behoben /
  * unverändert. Geänderte Detailzeilen bei gleichem Paar gelten als unverändert.
+ * Zusätzlich wird je Paar die Zahl der Einzelmeldungen mitgeführt (PTDATA-2517),
+ * damit ein Fortschritt innerhalb eines Paars sichtbar ist.
  *
  * Das Ergebnis eines Laufs wird als kompaktes JSON (Paare plus Metadaten) im
  * PR-Kommentar als HTML-Kommentar abgelegt, base64-kodiert, damit kein "-->"
@@ -35,26 +37,31 @@
 
 const RESULT_MARKER_START = '<!-- complieswith-result:';
 const RESULT_MARKER_END = '-->';
-const RESULT_VERSION = 1;
+// v2: Paare tragen als drittes Element die Zahl der Einzelmeldungen. Ergebnisse
+// in v1 (nur [Profil, Zielprofil]) bleiben lesbar; die Zahl ist dann unbekannt.
+const RESULT_VERSION = 2;
 
 /**
  * @param {object} params
- * @param {Array<{profile: string, comparedProfile: string}>} params.entries
+ * @param {Array<{profile: string, comparedProfile: string, issues?: Array, details?: string[]}>} params.entries
  * @param {object} params.meta runId, runUrl, commit, timestamp, validatorUrl, dependencies
  */
 function buildCompactResult({ entries, meta }) {
-  const pairs = [];
-  const seen = new Set();
+  // Mehrere Einträge können auf dasselbe Paar fallen (z. B. "Unbekanntes Profil"
+  // aus verschiedenen Log-Sektionen); ihre Einzelmeldungen werden addiert.
+  const pairsByKey = new Map();
   for (const entry of Array.isArray(entries) ? entries : []) {
     const profile = String(entry.profile || '');
     const comparedProfile = String(entry.comparedProfile || '');
     const key = pairKey(profile, comparedProfile);
-    if (seen.has(key)) {
+    const existing = pairsByKey.get(key);
+    if (existing) {
+      existing[2] += countIssues(entry);
       continue;
     }
-    seen.add(key);
-    pairs.push([profile, comparedProfile]);
+    pairsByKey.set(key, [profile, comparedProfile, countIssues(entry)]);
   }
+  const pairs = [...pairsByKey.values()];
   pairs.sort((a, b) => pairKey(a[0], a[1]).localeCompare(pairKey(b[0], b[1]), 'de'));
 
   return {
@@ -67,6 +74,20 @@ function buildCompactResult({ entries, meta }) {
     dependencies: meta.dependencies && typeof meta.dependencies === 'object' ? meta.dependencies : {},
     pairs,
   };
+}
+
+/**
+ * Zahl der Einzelmeldungen eines Eintrags. Bevorzugt das Feld "issues"
+ * (Parser ab PTDATA-2517, liefert je Eintrag mindestens eine Meldung), sonst
+ * die "slice ..."-Detailzeilen älterer validation-details.json. Ein Eintrag
+ * steht für mindestens eine Meldung.
+ */
+function countIssues(entry) {
+  if (entry && Array.isArray(entry.issues)) {
+    return Math.max(1, entry.issues.length);
+  }
+  const details = entry && Array.isArray(entry.details) ? entry.details : [];
+  return Math.max(1, details.filter((detail) => /^slice \w+:/.test(String(detail))).length);
 }
 
 /**
@@ -86,15 +107,22 @@ function pairsToMap(result) {
     if (!Array.isArray(pair) || pair.length < 2) {
       continue;
     }
-    map.set(pairKey(pair[0], pair[1]), { profile: pair[0], comparedProfile: pair[1] });
+    map.set(pairKey(pair[0], pair[1]), {
+      profile: pair[0],
+      comparedProfile: pair[1],
+      issueCount: Number.isInteger(pair[2]) ? pair[2] : null,
+    });
   }
   return map;
 }
 
 /**
- * @returns {{added: Array, removed: Array, unchanged: Array}}
+ * @returns {{added: Array, removed: Array, unchanged: Array, countChanged: Array}}
  *   added: Paare, die nur im aktuellen Ergebnis vorkommen (neue Fehler)
  *   removed: Paare, die nur in der Referenz vorkommen (behobene Fehler)
+ *   unchanged: Paare in beiden Ergebnissen (issueCount = aktueller Stand)
+ *   countChanged: Teilmenge von unchanged, deren Zahl der Einzelmeldungen sich
+ *     geändert hat (nur wenn beide Zahlen bekannt sind; referenceIssueCount = Referenz)
  */
 function diffResults(current, reference) {
   const currentMap = pairsToMap(current);
@@ -102,9 +130,18 @@ function diffResults(current, reference) {
   const added = [];
   const removed = [];
   const unchanged = [];
+  const countChanged = [];
 
   for (const [key, pair] of currentMap) {
-    (referenceMap.has(key) ? unchanged : added).push(pair);
+    if (!referenceMap.has(key)) {
+      added.push(pair);
+      continue;
+    }
+    unchanged.push(pair);
+    const referenceCount = referenceMap.get(key).issueCount;
+    if (pair.issueCount !== null && referenceCount !== null && pair.issueCount !== referenceCount) {
+      countChanged.push({ ...pair, referenceIssueCount: referenceCount });
+    }
   }
   for (const [key, pair] of referenceMap) {
     if (!currentMap.has(key)) {
@@ -113,7 +150,27 @@ function diffResults(current, reference) {
   }
 
   const byKey = (a, b) => pairKey(a.profile, a.comparedProfile).localeCompare(pairKey(b.profile, b.comparedProfile), 'de');
-  return { added: added.sort(byKey), removed: removed.sort(byKey), unchanged: unchanged.sort(byKey) };
+  return {
+    added: added.sort(byKey),
+    removed: removed.sort(byKey),
+    unchanged: unchanged.sort(byKey),
+    countChanged: countChanged.sort(byKey),
+  };
+}
+
+/**
+ * Summe der Einzelmeldungen eines Ergebnisses; null, wenn für ein Paar keine
+ * Zahl vorliegt (Ergebnis in v1).
+ */
+function totalIssueCount(result) {
+  let total = 0;
+  for (const pair of pairsToMap(result).values()) {
+    if (pair.issueCount === null) {
+      return null;
+    }
+    total += pair.issueCount;
+  }
+  return total;
 }
 
 /**
@@ -205,12 +262,86 @@ function describeReference(reference) {
   return parts.join(', ');
 }
 
+function formatIssueCount(count) {
+  return count === 1 ? '1 Meldung' : `${count} Meldungen`;
+}
+
 function renderPairList(pairs, limit = 100) {
-  const lines = pairs.slice(0, limit).map((pair) => `  - ${pair.profile || 'Unbekanntes Profil'} → ${pair.comparedProfile}`);
+  const lines = pairs.slice(0, limit).map((pair) => {
+    const suffix = Number.isInteger(pair.issueCount) ? ` (${formatIssueCount(pair.issueCount)})` : '';
+    return `  - ${pair.profile || 'Unbekanntes Profil'} → ${pair.comparedProfile}${suffix}`;
+  });
   if (pairs.length > limit) {
     lines.push(`  - … und ${pairs.length - limit} weitere`);
   }
   return lines.join('\n');
+}
+
+function renderCountChangeList(pairs, limit = 100) {
+  const lines = pairs.slice(0, limit).map((pair) => (
+    `  - ${pair.profile || 'Unbekanntes Profil'} → ${pair.comparedProfile}: ${pair.referenceIssueCount} → ${pair.issueCount}`
+  ));
+  if (pairs.length > limit) {
+    lines.push(`  - … und ${pairs.length - limit} weitere`);
+  }
+  return lines.join('\n');
+}
+
+/**
+ * Zeilen zu den Einzelmeldungen gegenüber einer Referenz (Gesamtzahl und
+ * Paare mit geänderter Zahl).
+ */
+function renderIssueCountLines(current, reference, diff) {
+  const lines = [];
+  const currentTotal = totalIssueCount(current);
+  const referenceTotal = totalIssueCount(reference);
+  if (currentTotal === null) {
+    return lines;
+  }
+  if (referenceTotal === null) {
+    lines.push(`- Einzelmeldungen: ${currentTotal} (Referenz ohne Zählung der Einzelmeldungen)`);
+    return lines;
+  }
+  const delta = currentTotal - referenceTotal;
+  const sign = delta > 0 ? '+' : '';
+  lines.push(`- Einzelmeldungen: ${currentTotal} (vorher ${referenceTotal}, ${sign}${delta})`);
+  if (diff.countChanged.length > 0) {
+    lines.push(`- Unveränderte Paare mit geänderter Zahl der Einzelmeldungen: ${diff.countChanged.length}`);
+    lines.push(renderCountChangeList(diff.countChanged));
+  }
+  return lines;
+}
+
+/**
+ * Tabelle der Einzelmeldungen je Paar mit Gesamtsumme (Markdown).
+ * @param {object} current kompaktes Ergebnis
+ */
+function renderIssueCountSection(current) {
+  const pairs = [...pairsToMap(current).values()];
+  if (pairs.length === 0) {
+    return '';
+  }
+  const total = totalIssueCount(current);
+  const lines = ['### Einzelmeldungen je Paar', ''];
+  lines.push('| ISiK-Profil | Zielprofil | Einzelmeldungen |');
+  lines.push('|---|---|---:|');
+  for (const pair of pairs) {
+    const count = pair.issueCount === null ? '?' : String(pair.issueCount);
+    lines.push(`| ${escapeTableCell(shortProfileName(pair.profile))} | ${escapeTableCell(pair.comparedProfile)} | ${count} |`);
+  }
+  lines.push(`| **Gesamt** | **${pairs.length} Paare** | **${total === null ? '?' : total}** |`);
+  lines.push('');
+  return lines.join('\n');
+}
+
+function shortProfileName(profile) {
+  const text = String(profile || 'Unbekanntes Profil');
+  const slash = text.lastIndexOf('/');
+  return slash >= 0 && slash < text.length - 1 ? text.slice(slash + 1) : text;
+}
+
+function escapeTableCell(value) {
+  return String(value || '').replace(/\|/g, '\\|').replace(/`/g, '\\`');
 }
 
 /**
@@ -237,6 +368,7 @@ function renderDiffSection({ current, base, baseRef, previous, isPullRequest }) 
       lines.push(renderPairList(diff.removed));
     }
     lines.push(`- Unverändert: ${diff.unchanged.length}`);
+    lines.push(...renderIssueCountLines(current, base, diff));
     const env = environmentChanges(current, base);
     if (env.length > 0) {
       lines.push('- :information_source: Werkzeugbasis gegenüber der Referenz geändert, Verschiebungen sind auch ohne Codeänderung möglich:');
@@ -262,6 +394,7 @@ function renderDiffSection({ current, base, baseRef, previous, isPullRequest }) 
         lines.push(renderPairList(diff.removed));
       }
       lines.push(`- Unverändert: ${diff.unchanged.length}`);
+      lines.push(...renderIssueCountLines(current, previous, diff));
       const env = environmentChanges(current, previous);
       if (env.length > 0) {
         lines.push('- :information_source: Werkzeugbasis gegenüber dem vorigen Lauf geändert:');
@@ -282,11 +415,14 @@ module.exports = {
   RESULT_VERSION,
   buildCompactResult,
   compactResultFromDetails,
+  countIssues,
+  totalIssueCount,
   diffResults,
   environmentChanges,
   embedPersistedResult,
   extractPersistedResult,
   stripPersistedResult,
   renderDiffSection,
+  renderIssueCountSection,
   shortCommit,
 };
