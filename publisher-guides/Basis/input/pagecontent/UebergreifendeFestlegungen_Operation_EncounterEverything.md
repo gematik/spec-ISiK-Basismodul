@@ -2,7 +2,7 @@
 
 Die Operation `$everything` auf der Ressource Encounter liefert alle Daten, die ein Server zu einem Kontakt vorhält, in einem einzigen Ergebnis-Bundle. Grundlage ist die [Core-Definition der Operation Encounter-everything](https://hl7.org/fhir/R4/operation-encounter-everything.html) (OperationDefinition `http://hl7.org/fhir/OperationDefinition/Encounter-everything`).
 
-Die Operation ist im [CapabilityStatement der Rolle Stammdaten](CapabilityStatement-ISiKCapabilityStatementStammdatenRolle.html) für die Ressource Encounter mit der Verbindlichkeit SHALL gefordert. Auf dieser Seite werden die Festlegungen für ISiK zusammengefasst.
+Die Operation ist im [CapabilityStatement der Rolle Stammdaten](CapabilityStatement-ISiKCapabilityStatementStammdatenRolle.html) mit der Verbindlichkeit SHALL gefordert. Auf dieser Seite werden die Festlegungen für ISiK zusammengefasst.
 
 #### Aufruf
 
@@ -12,7 +12,7 @@ Die Core-Definition sieht die Operation auf Instance-Level vor:
 
 **Beispiel:**
 
-`GET [base]/Encounter/Fachabteilungskontakt/$everything`
+`GET [base]/Encounter/546214321/$everything`
 
 #### Parameter
 
@@ -23,6 +23,8 @@ Die Core-Definition sieht folgende optionale Eingabeparameter vor:
 | `_since` | 0..1 | instant | Nur Ressourcen, die nach diesem Zeitpunkt geändert wurden |
 | `_type` | 0..* | code | Kommagetrennte Liste der Ressourcentypen, die zurückgegeben werden sollen |
 | `_count` | 0..1 | integer | Seitengröße für das Paging der Ergebnismenge |
+
+ISiK trifft derzeit keine Festlegung dazu, welche dieser Parameter ein Akteur unterstützen muss. Die Unterstützung der Parameter ist damit für den Server optional.
 
 Anders als bei [Patient-everything](UebergreifendeFestlegungen_Operation_PatientEverything.html) gibt es keine Parameter `start` und `end`.
 

@@ -2,7 +2,7 @@
 
 Die Operation `$everything` auf der Ressource Patient liefert alle Daten, die ein Server zu einem Patienten vorhält, in einem einzigen Ergebnis-Bundle. Grundlage ist die [Core-Definition der Operation Patient-everything](https://hl7.org/fhir/R4/operation-patient-everything.html) (OperationDefinition `http://hl7.org/fhir/OperationDefinition/Patient-everything`).
 
-Die Operation ist im [CapabilityStatement der Rolle Stammdaten](CapabilityStatement-ISiKCapabilityStatementStammdatenRolle.html) für die Ressource Patient mit der Verbindlichkeit SHALL gefordert. Auf dieser Seite werden die Festlegungen für ISiK zusammengefasst.
+Die Operation ist im [CapabilityStatement der Rolle Stammdaten](CapabilityStatement-ISiKCapabilityStatementStammdatenRolle.html) mit der Verbindlichkeit SHALL gefordert. Auf dieser Seite werden die Festlegungen für ISiK zusammengefasst.
 
 #### Aufruf
 
@@ -15,7 +15,7 @@ Ein ISiK-Akteur MUSS nur das Instance-Level unterstützen, nicht jedoch die Type
 
 **Beispiel:**
 
-`GET [base]/Patient/PatientinMusterfrau/$everything`
+`GET [base]/Patient/123456789/$everything`
 
 #### Parameter
 
@@ -28,6 +28,8 @@ Die Core-Definition sieht folgende optionale Eingabeparameter vor:
 | `_since` | 0..1 | instant | Nur Ressourcen, die nach diesem Zeitpunkt geändert wurden |
 | `_type` | 0..* | code | Kommagetrennte Liste der Ressourcentypen, die zurückgegeben werden sollen |
 | `_count` | 0..1 | integer | Seitengröße für das Paging der Ergebnismenge |
+
+ISiK trifft derzeit keine Festlegung dazu, welche dieser Parameter ein Akteur unterstützen muss. Die Unterstützung der Parameter ist damit für den Server optional.
 
 Rückgabe ist ein Bundle vom Typ `searchset`.
 
