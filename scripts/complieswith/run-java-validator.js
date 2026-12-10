@@ -97,6 +97,8 @@ function main() {
   const fatalExecutionError = Boolean(result.error || looksLikeFatalExecutionError(combined));
   const entries = parseCompliesWithEntries(normalized, claimIndex);
   const messageCount = countCompliesWithMessages(normalized);
+  const issueCount = entries.reduce((sum, entry) => sum + entry.issues.length, 0);
+  const issuesWithoutPath = entries.reduce((sum, entry) => sum + entry.issues.filter((issue) => !issue.path).length, 0);
 
   fs.writeFileSync(rawLogPath, `${combined.trimEnd()}\n`);
   fs.writeFileSync(detailsPath, `${JSON.stringify({
@@ -104,11 +106,14 @@ function main() {
     generatedAt: new Date().toISOString(),
     fatalExecutionError,
     messageCount,
+    issueCount,
+    issuesWithoutPath,
     entries,
   }, null, 2)}\n`);
 
   process.stdout.write(`Validated ${files.length} file(s) in one Java validator run.\n`);
   process.stdout.write(`Found ${entries.length} CompliesWith error(s) (${messageCount} message(s) in raw log).\n`);
+  process.stdout.write(`Found ${issueCount} single issue(s), ${issuesWithoutPath} without element path.\n`);
   if (entries.length !== messageCount) {
     process.stdout.write(`::warning title=CompliesWith::Anzahl der Einträge (${entries.length}) weicht von der Anzahl der CompliesWith-Meldungen im Rohlog (${messageCount}) ab.\n`);
   }
