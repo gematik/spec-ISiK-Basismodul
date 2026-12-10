@@ -140,3 +140,32 @@ Alias: $ISiKSubscriptionTopicCS = https://gematik.de/fhir/isik/CodeSystem/ISiKSu
 Alias: $capabilitystatement-subscriptiontopic-canonical = http://hl7.org/fhir/uv/subscriptions-backport/StructureDefinition/capabilitystatement-subscriptiontopic-canonical
 
 Alias: $ext-dosage-as-needed-for = http://hl7.org/fhir/5.0/StructureDefinition/extension-Dosage.asNeededFor
+
+// Terminplanung
+Alias: $appointmentStatus = http://hl7.org/fhir/appointmentstatus
+Alias: $sct = http://snomed.info/sct
+Alias: $cancelationReason = http://terminology.hl7.org/CodeSystem/appointment-cancellation-reason
+Alias: $authorSpecialtyVS = http://ihe-d.de/ValueSets/IHEXDSauthorSpeciality
+Alias: $IHEpracticeSettingVS = http://ihe-d.de/ValueSets/IHEXDSpracticeSettingCode 
+Alias: $IHEAerztlicheFachrichtungen = http://ihe-d.de/CodeSystems/AerztlicheFachrichtungen
+Alias: $capabilitystatement-expectation = http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation
+Alias: $FachabteilungsschluesselErweitertCS = http://fhir.de/CodeSystem/dkgev/Fachabteilungsschluessel-erweitert
+Alias: $FachabteilungsschluesselErweitertVS = http://fhir.de/ValueSet/dkgev/Fachabteilungsschluessel-erweitert
+
+// Vitalparameter
+Alias: $observation-category = http://terminology.hl7.org/CodeSystem/observation-category
+Alias: $loinc = http://loinc.org
+Alias: $v3-ObservationInterpretation = http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation
+Alias: $sct = http://snomed.info/sct
+Alias: $unitsofmeasure = http://unitsofmeasure.org
+Alias: $IEEE11073 = urn:iso:std:iso:11073:10101
+Alias: $capabilitystatement-expectation =  http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation
+Alias: $iSiKLaboruntersuchungSerumkreatinin = https://gematik.de/fhir/isik/StructureDefinition/ISiKLaboruntersuchungSerumkreatinin
+Alias: $iSiKLaboruntersuchungPCT = https://gematik.de/fhir/isik/StructureDefinition/ISiKLaboruntersuchungPCT
+Alias: $iSiKLaboruntersuchungCRP = https://gematik.de/fhir/isik/StructureDefinition/ISiKLaboruntersuchungCRP
+Alias: $iSiKLaboruntersuchungHb = https://gematik.de/fhir/isik/StructureDefinition/ISiKLaboruntersuchungHb
+Alias: $iSiKLaboruntersuchungTroponin =  https://gematik.de/fhir/isik/StructureDefinition/ISiKLaboruntersuchungTroponin
+
+Alias: $ISiKLaboruntersuchungGFR = https://gematik.de/fhir/isik/StructureDefinition/ISiKLaboruntersuchungGFR
+Alias: $ISiKLaboruntersuchungThrombozyten = https://gematik.de/fhir/isik/StructureDefinition/ISiKLaboruntersuchungThrombozyten
+Alias: $ISiKLaboruntersuchungTSH = https://gematik.de/fhir/isik/StructureDefinition/ISiKLaboruntersuchungTSH
