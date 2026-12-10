@@ -8,6 +8,7 @@ Im Rahmen der ISiK-Veröffentlichungen wird das [Semantic Versioning](https://se
 Datum: tbd
 
 * `fix` Must-Support im Profil `SD_MII_ICU_Monitoring_Und_Vitaldaten` bereinigt: MS an `basedOn` und `component` entfernt, bedingtes MS an `device` sowie Hinweise zu `bodySite` erläutert (Übernahme aus Stufe 5) <https://github.com/gematik/spec-ISiK-Basismodul/pull/1340>
+* `fix` Slice `Loinc` in `valueCodeableConcept.coding` der Profile `MII_PR_ICU_Untersuchung_Pupillenlichtreaktion_Direkt`, `MII_PR_ICU_Untersuchung_Pupillenlichtreaktion_Indirekt` und `MII_PR_ICU_Untersuchung_Pupillenform` um Pattern auf das Code-System LOINC ergänzt, damit LOINC-Codings auch ohne Terminologie-Server dem Slice zugeordnet werden <https://github.com/gematik/spec-ISiK-Basismodul/pull/1398>
 
 ### Version 6.0.0
 
