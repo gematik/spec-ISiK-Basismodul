@@ -28,7 +28,7 @@ Verglichen wurden die StructureDefinitions (Snapshot) von MHD 4.2.0 mit `ISiKDok
 
 ### Unterschiede im Element context
 
-MS = Must Support. In MHD bedeutet Must Support „Required if known“ (R2).
+MS = Must Support. MHD definiert Must Support bei Elementen mit Mindestkardinalität 0 als „Required if known“ (R2) gemäß ITI TF-2 Appendix Z: Der Sender muss das Element befüllen, wenn ihm die Information vorliegt; der Empfänger darf es ignorieren. Bei Mindestkardinalität größer 0 ist das Element verpflichtend (R).
 
 | Element | MHD SimplifiedPublish / Minimal | MHD UnContained Comprehensive | ePA-MHD 1.1.2 | ISiK |
 |---|---|---|---|---|
@@ -78,9 +78,9 @@ MHD gibt für diese Elemente nur Beispiel-Bindings vor und überlässt die Festl
 
 - Gegenüber MHD Minimal und SimplifiedPublish: Jede ISiK-konforme Belegung von `context` ist auch dort gültig. Die Gruppen 2 und 3 sind reine Einschränkungen. Keine Beeinträchtigung.
 - Gegenüber MHD UnContained Comprehensive: Instanzen ohne `practiceSetting` (L1) oder ohne `sourcePatientInfo` (L2) sind nicht konform. Da `sourcePatientInfo` in ISiK nicht verwendet wird, galt dies bereits vor PTDATA-2287 für praktisch alle ISiK-Instanzen. Die Lockerung von `practiceSetting` hat die formale Kompatibilität zu Comprehensive also nicht erstmals aufgehoben, sondern um ein Element erweitert.
-- Weitergabe an ein XDS-Repository: `practiceSettingCode` und `sourcePatientId` sind in XDS Pflichtmetadaten. Fehlen sie, muss das weitergebende System sie ergänzen. `sourcePatientId` lässt sich aus dem Patientenbezug ableiten, `practiceSettingCode` nicht in jedem Fall.
+- Weitergabe an ein XDS-Repository: `practiceSettingCode`, `healthcareFacilityTypeCode` und `sourcePatientId` sind für eine XDS Document Source Pflichtmetadaten (ITI TF-3, Tabelle 4.3.1-3); `sourcePatientInfo` ist dort optional. Fehlen sie, muss das weitergebende System sie ergänzen. `sourcePatientId` lässt sich aus dem Patientenbezug ableiten, `practiceSettingCode` nicht in jedem Fall.
 - Weitergabe an die ePA: Das ePA-MHD-Profil verlangt `facilityType`, aber nicht `practiceSetting`; L1 ist dort unkritisch. `context.encounter` ist in der ePA nicht zulässig und muss bei der Weitergabe entfernt werden.
-- L3: Ein ISiK-Server ist nicht verpflichtet, `context.period` zu speichern und zurückzugeben. Ein Leistungszeitraum, den ein MHD-Client übermittelt, kann verloren gehen.
+- L3: Ein ISiK-Client ist nicht verpflichtet, einen bekannten Leistungszeitraum in `context.period` anzugeben, wie es MHD von einer Document Source verlangt (R2). Ein ISiK-Server ist nicht verpflichtet, `context.period` zu speichern und zurückzugeben; dies verstößt nicht gegen MHD, da ein Empfänger R2-Elemente ignorieren darf, kann aber zu Informationsverlust führen.
 
 **MHD-Instanz an einen ISiK-Server (Dokumentenbereitstellung)**
 
@@ -156,4 +156,6 @@ Offene Punkte vor Annahme:
 - [EPAMHDDocumentReference 1.1.2](https://gemspec.gematik.de/ig/fhir/epa-mhd/1.1.2/StructureDefinition-epa-mhd-document-reference.html)
 - `Resources/input/fsh/Dokumentenaustausch/ISiKDokumentenMetadaten.fsh`
 - [PR #1310](https://github.com/gematik/spec-ISiK-Basismodul/pull/1310), [PR #1309](https://github.com/gematik/spec-ISiK-Basismodul/pull/1309) (PTDATA-2287)
+- [MHD 4.2.0, Abschnitt „Must Support“](https://profiles.ihe.net/ITI/MHD/4.2.0/index.html) und [ITI TF-2 Appendix Z](https://profiles.ihe.net/ITI/TF/Volume2/ch-Z.html) (Definition R2)
+- [ITI TF-3, Tabelle 4.3.1-3](https://profiles.ihe.net/ITI/TF/Volume3/ch-4.3.html) (Pflichtmetadaten sendender XDS-Akteure)
 - Terminologie: Paket `de.ihe-d.terminology#3.0.1`
