@@ -42,7 +42,18 @@ const COMPLIES_WITH_MESSAGE_ID = 'SD_EXTENSION_COMPLIES_WITH_ERROR';
 
 const SECTION_HEADER_PATTERN = /--\s+.*\/([^/\s]+\.json)\s+-+$/;
 const VALIDATE_LINE_PATTERN = /Validate\s+.*\/([^/\s]+\.json)\s*$/;
-const COMPLIES_WITH_PATTERN = /Error @ StructureDefinition: This profile does not comply with claimed profile '([^']+)'(?:\s+because:.+?)?\s*\{(SD_EXTENSION_COMPLIES_WITH_ERROR)\}/;
+const COMPLIES_WITH_PATTERN = /Error @ StructureDefinition: This profile does not comply with claimed profile '([^']+)'(?:\s+because:\s*(.+?))?\s*\{(SD_EXTENSION_COMPLIES_WITH_ERROR)\}/;
+// Detailzeile je Einzelmeldung unterhalb der Sammelzeile.
+const ISSUE_LINE_PATTERN = /^slice (error|warn|warning|info|information):\s*(.*)$/;
+// Elementpfade, die der Meldungstext selbst enthält.
+const PATH_IN_TEXT_PATTERNS = [
+  // Präfix der Sammelzeile, falls sie ohne slice-Zeilen als Meldung dient
+  /^at (\S+?): /,
+  /\bon the path (\S+)/,
+  /^Mismatch in slicing(?: rules)? at (\S+?):?(?=\s)/,
+];
+// Meldungstext, wenn das Log zu einem Eintrag weder slice-Zeilen noch Sammeltext enthält.
+const NO_DETAIL_TEXT = 'This profile does not comply with the claimed profile (no further details in the validator log)';
 // Jede Validator-Meldung beginnt (eingerückt) mit Severity und "@". Eine solche
 // Zeile beendet die Detail-Sammlung des vorherigen Eintrags.
 const MESSAGE_START_PATTERN = /^\s*(Error|Warning|Information|Fatal)\s+@/;
@@ -145,6 +156,7 @@ function parseCompliesWithEntries(content, claimIndex) {
     }
 
     const comparedProfile = match[1].trim();
+    const aggregateText = (match[2] || '').trim();
     const details = [];
     const source = resolveSourceMetadata({ comparedProfile, currentFile, claimIndex, details });
 
@@ -178,13 +190,99 @@ function parseCompliesWithEntries(content, claimIndex) {
       file: source.file,
       profile: source.profile,
       comparedProfile,
-      messageId: match[2],
+      messageId: match[3],
       summary: `Dieses Profil erfüllt das deklarierte Profil nicht: ${comparedProfile}`,
       details: details.length > 0 ? details : fallbackDetails(comparedProfile, source.claimedProfiles),
+      issues: buildIssues(details, aggregateText),
     });
   }
 
   return entries;
+}
+
+/**
+ * Einzelmeldungen eines Paars mit Elementpfad.
+ *
+ * Quelle sind die "slice error:"-Zeilen. Den Pfad liefert die Sammelzeile
+ * ("... because: ..., at Condition.bodySite: <Text>, ..."); steht er dort nicht,
+ * wird er aus dem Meldungstext gelesen ("on the path X", "Mismatch in slicing [rules] at X:").
+ * Ohne Detailzeilen gilt die Sammelzeile als eine Meldung; fehlt auch sie,
+ * steht eine Meldung ohne Pfad für den Eintrag. So ergibt jeder Eintrag
+ * mindestens eine Meldung, wie countIssues in compare-results.js zählt.
+ *
+ * @param {string[]} details Detailzeilen des Eintrags
+ * @param {string} aggregateText Text nach "because:" in der Sammelzeile
+ * @returns {Array<{severity: string, path: string|null, text: string}>}
+ */
+function buildIssues(details, aggregateText) {
+  const usedPositions = new Set();
+  const issues = [];
+  for (const detail of details) {
+    const lineMatch = detail.match(ISSUE_LINE_PATTERN);
+    if (!lineMatch) {
+      continue;
+    }
+    const text = lineMatch[2].trim();
+    issues.push({
+      severity: normalizeSeverity(lineMatch[1]),
+      path: pathFromAggregate(aggregateText, text, usedPositions) || pathFromText(text),
+      text,
+    });
+  }
+  if (issues.length === 0) {
+    issues.push(aggregateText
+      ? { severity: 'error', path: pathFromText(aggregateText), text: aggregateText }
+      : { severity: 'error', path: null, text: NO_DETAIL_TEXT });
+  }
+  return issues;
+}
+
+/**
+ * Sucht den Meldungstext in der Sammelzeile und liest das vorangestellte "at <Pfad>: ".
+ * Bereits zugeordnete Fundstellen werden übersprungen, damit gleichlautende
+ * Meldungen an verschiedenen Elementen der Reihe nach ihren eigenen Pfad erhalten.
+ */
+function pathFromAggregate(aggregateText, text, usedPositions) {
+  if (!aggregateText || !text) {
+    return null;
+  }
+  let index = aggregateText.indexOf(text);
+  while (index !== -1) {
+    if (!usedPositions.has(index)) {
+      usedPositions.add(index);
+      const prefix = aggregateText.slice(Math.max(0, index - 300), index);
+      const match = prefix.match(/\bat (\S+): $/);
+      return match ? normalizePath(match[1]) : null;
+    }
+    index = aggregateText.indexOf(text, index + 1);
+  }
+  return null;
+}
+
+function pathFromText(text) {
+  for (const pattern of PATH_IN_TEXT_PATTERNS) {
+    const match = String(text || '').match(pattern);
+    if (match) {
+      return normalizePath(match[1]);
+    }
+  }
+  return null;
+}
+
+// Der Validator hängt bei Choice-Elementen ohne Slice-Namen ":null" an.
+function normalizePath(value) {
+  return String(value).replace(/:null$/, '');
+}
+
+function normalizeSeverity(value) {
+  const severity = String(value || '').toLowerCase();
+  if (severity.startsWith('warn')) {
+    return 'warning';
+  }
+  if (severity.startsWith('info')) {
+    return 'information';
+  }
+  return 'error';
 }
 
 function resolveSourceMetadata({ comparedProfile, currentFile, claimIndex, details }) {
@@ -228,4 +326,5 @@ module.exports = {
   buildClaimIndexFromDir,
   countCompliesWithMessages,
   parseCompliesWithEntries,
+  buildIssues,
 };

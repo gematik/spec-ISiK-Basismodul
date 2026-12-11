@@ -10,7 +10,7 @@ Zur Abbildung des bidirektionalen Überleitungsprozesses zwischen einer Intensiv
 
 Der Workflow dient im Wesentlichen dazu, verschiedene Nutzungsmöglichkeiten der REST-Schnittstelle zur abfragebasierten Datenkommunikation im Rahmen der Workflow-Unterstützung darzustellen.
 
-Für Festlegungen zu REST-Abfragen siehe den [Abschnitt zur REST-API im Basismodul](https://gemspec.gematik.de/ig/fhir/isik/basis/6.0.0-rc1/UebergreifendeFestlegungen_Rest.html).
+Für Festlegungen zu REST-Abfragen siehe den [Abschnitt zur REST-API im Basismodul](https://gemspec.gematik.de/ig/fhir/isik/basis/6.0.0/UebergreifendeFestlegungen_Rest.html).
 
 #### Abfrage zeitlich folgend - Diagramm
 
@@ -20,7 +20,7 @@ Folgendes Diagramm Illustriert den Workflow zu **UC-VIT-ICU-NORM-001** als BPMN-
 
 <figure>
     <div class="gem-ig-img-container" style="--box-width: 700px; margin-bottom: 30px;">
-        <img src="Abfrage-aus-ICU.PNG" alt="Nachträgliche Blutdruck-Abfrage aus Normalstation" style="width: 100%;">
+        <img src="Abfrage-aus-Normal.PNG" alt="Nachträgliche Blutdruck-Abfrage aus Normalstation" style="width: 100%;">
     </div>
     <figcaption>Abbildung: Nachträgliche Blutdruck-Abfrage aus Normalstation</figcaption>
 </figure>
@@ -33,7 +33,7 @@ Folgendes Diagramm Illustriert den Workflow zu **UC-VIT-ICU-NORM-002** als BPMN-
 
 <figure>
     <div class="gem-ig-img-container" style="--box-width: 700px; margin-bottom: 30px;">
-        <img src="Abfrage-aus-Normal.PNG" alt="Nachträgliche Blutdruck-Abfrage aus Intensivstation" style="width: 100%;">
+        <img src="Abfrage-aus-ICU.PNG" alt="Nachträgliche Blutdruck-Abfrage aus Intensivstation" style="width: 100%;">
     </div>
     <figcaption>Abbildung: Nachträgliche Blutdruck-Abfrage aus Intensivstation</figcaption>
 </figure>
@@ -52,9 +52,9 @@ Denkbar sind auch Workflows, bei denen erhobene Daten aus einem System vor der V
 
 Eine Abfrage per HTTP GET allein reicht nicht aus, um die benötigten Daten rechtzeitig zu übermitteln. Stattdessen muss eine Vorab-Übermittlung durch einen anderen Mechanismus erfolgen. Sobald diese angestoßen wurde, kann das PDMS die vollständigen Daten per GET abrufen. An dieser Stelle werden keine weiteren Festlegungen zur vorgelagerten Übermittlung der  Daten erhoben und es wird keine direkte Schreiboperation auf FHIR-Basis des KIS im PDMS für diesen Fall gefordert. Die Vorab-Übermittlung könnte durch verschiedene Mechanismen unterstützt werden:
 
-- FHIR Subscription (vgl. im ISiK Kontext [Patient merge Notification](https://gemspec.gematik.de/ig/fhir/isik/subscriptions/6.0.0-rc1/Patientenzusammenfuehrung.html)
-- Create-Interaktion (POST) (vgl. im ISiK Kontext [REST-API](https://gemspec.gematik.de/ig/fhir/isik/basis/6.0.0-rc1/UebergreifendeFestlegungen_Rest.html))
+- FHIR Subscription (vgl. im ISiK Kontext [Patient merge Notification](https://gemspec.gematik.de/ig/fhir/isik/subscriptions/6.0.0/Patientenzusammenfuehrung.html)
+- Create-Interaktion (POST) (vgl. im ISiK Kontext [REST-API](https://gemspec.gematik.de/ig/fhir/isik/basis/6.0.0/UebergreifendeFestlegungen_Rest.html))
 - HL7 v2 Messaging
-- Rückübermittelung als FHIR Document per [ISiKBerichtSubSysteme](https://gemspec.gematik.de/ig/fhir/isik/basis/6.0.0-rc1/StructureDefinition-ISiKBerichtSubSysteme.html)
+- Rückübermittelung als FHIR Document per [ISiKBerichtSubSysteme](https://gemspec.gematik.de/ig/fhir/isik/basis/6.0.0/StructureDefinition-ISiKBerichtSubSysteme.html)
 
 - etc.
