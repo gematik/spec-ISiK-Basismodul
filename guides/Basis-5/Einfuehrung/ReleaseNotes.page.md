@@ -19,6 +19,13 @@ Die Tags werden folgendermaßen verwendet:
 - 'fix' sollte nur verwendet werden für Behebung von **Fehlern** an den (potentiell) normativen Inhalten der Spec (Anforderungen + Profile + CpS); Typo fixes werden nicht in die Releasenotes aufgenommen.
 
 
+## Version 5.2.1
+
+Datum: tbd.
+
+* `improve` Profil `ISiKPersonImGesundheitsberuf`: Das Must-Support für `identifier:TelematikId` ist als bedingtes MS gekennzeichnet und gilt nur für Systeme, die die Telematik-ID des HBA führen. Eine Beschaffung, Erfassung oder Synchronisierung der Telematik-ID wird nicht gefordert
+* `improve` Übergreifende Festlegungen zu Must-Support-Flags: Abschnitt "Bedingtes Must-Support" ergänzt und Hinweise zu den Testszenarien um die Ausnahme für bedingte MS-Elemente erweitert
+
 ## Version 5.2.0
 
 Datum: 19.10.2026

@@ -18,9 +18,9 @@ Die Verwendung des MS-Flag an Profil-Elementen hat im Kontext dieses Leitfadens 
     - Bei lediglich implizit vorhandenen Informationen KANN der Inhalt eines MS-Elementes in der Schnittstelle hartkodiert werden (sofern gesichert ist, dass der entsprechende Wert des Elementes ausnahmslos auf alle Instanzen zutrifft, die dieses System erstellt).
 
     Insbesondere für solche implizit vorhandene Informationen, können in den Profilen auf der Ebene einzelner, mit MS-Flag versehener Elemente konkretere Hinweise zur Implementierung enthalten sein, die die übergreifende Definition zu Must-Support für den Einzelfall konkretisieren, zum Beispiel zur Klarstellung wo und unter welchen Umständen hartkodierte Werte erlaubt sind.
-Ob für ein MS-Flag konkrete Ausnahmen gelten, in denen ein impliziter Wert hartcodiert gesetzt werden darf oder das MS-Flag nur unter bestimmten Bedingungen gilt, ist der Definition des jeweiligen Elementes zu entnehmen.
+Ob für ein MS-Flag konkrete Ausnahmen gelten, in denen ein impliziter Wert hartcodiert gesetzt werden darf oder das MS-Flag nur unter bestimmten Bedingungen gilt (siehe Abschnitt "Bedingtes Must-Support"), ist der Definition des jeweiligen Elementes zu entnehmen.
 
-    Hinweis: Bei den Testszenarien von READ-Interaktionen im Rahmen des Bestätigungsverfahrens werden für MS-Elemente Informationen vorgegeben, die in den Systemen erfasst und über die FHIR-Schnittstelle reproduziert werden MÜSSEN, unabhängig von der angegebenen Kardinalität.
+    Hinweis: Bei den Testszenarien von READ-Interaktionen im Rahmen des Bestätigungsverfahrens werden für MS-Elemente Informationen vorgegeben, die in den Systemen erfasst und über die FHIR-Schnittstelle reproduziert werden MÜSSEN, unabhängig von der angegebenen Kardinalität. Ausgenommen sind bedingte MS-Elemente, deren Bedingung für das getestete System nicht erfüllt ist (siehe Abschnitt "Bedingtes Must-Support").
 
 2. Im Kontext der Verarbeitung von FHIR-Ressourcen:
 
@@ -31,6 +31,15 @@ Ob für ein MS-Flag konkrete Ausnahmen gelten, in denen ein impliziter Wert hart
     - Systeme KÖNNEN es darüber hinaus ermöglichen, dass die jeweiligen Informationen vom Anwender ergänzt oder editiert werden. 
     - MS-Elemente, die als optional gekennzeichnet sind (0..-Kardinalität) KÖNNEN bei der Übermittlung einer Instanz fehlen, wenn die entsprechende Information im sendenden System unbekannt, nicht zutreffend ist oder (noch) nicht erhoben wurde. Das Fehlen optionaler MS-Elemente DARF bei der Verarbeitung NICHT zu einem Fehler führen.
 
-    Hinweis: Bei den Testszenarien von WRITE/UPDATE-Interaktionen im Rahmen des Bestätigungsverfahrens werden Instanzen an das zu testende System übermittelt, in denen alle MS-Elemente, unabhängig von Ihrer Kardinalität, gegeben sind. Diese MÜSSEN von den getesteten Systemen in einer anschließenden READ-Interaktion vollständig über die FHIR-Schnittstelle reproduziert werden können.
+    Hinweis: Bei den Testszenarien von WRITE/UPDATE-Interaktionen im Rahmen des Bestätigungsverfahrens werden Instanzen an das zu testende System übermittelt, in denen alle MS-Elemente, unabhängig von Ihrer Kardinalität, gegeben sind. Diese MÜSSEN von den getesteten Systemen in einer anschließenden READ-Interaktion vollständig über die FHIR-Schnittstelle reproduziert werden können. Ausgenommen sind bedingte MS-Elemente, deren Bedingung für das getestete System nicht erfüllt ist (siehe Abschnitt "Bedingtes Must-Support").
+
+### Bedingtes Must-Support
+
+Ist ein MS-Element in seiner Definition als bedingtes MS gekennzeichnet (Hinweis "Bedingtes MS" in der Beschreibung des Elementes), gelten die oben genannten MS-Anforderungen nur unter der dort genannten Bedingung. Ist die Bedingung für ein System nicht erfüllt, entstehen für dieses System aus dem MS-Flag keine Anforderungen.
+
+Bezieht sich die Bedingung darauf, dass ein System die betreffende Information führt (z.B. "Das Must-Support gilt ausschließlich für Systeme, die Kontaktdaten persistieren"), gilt:
+- Systeme, die die Information führen, MÜSSEN die oben genannten MS-Anforderungen für das Element erfüllen.
+- Eine Beschaffung, Erfassung oder Synchronisierung der Information allein zur Erfüllung des MS-Flags wird durch ISiK nicht gefordert.
+- Für Systeme, die die Information nicht führen, entsteht keine Implementierungspflicht.
 
 Wenn ein Hersteller neben den in ISiK geforderten Elementen die Verarbeitung *weiterer* Elemente unterstützt, so sollte dies durch abgeleitete Profile, in denen die zusätzlichen Elemente ebenfalls als MS gekennzeichnet sind, dokumentiert und im Rahmen der Schnittstellendokumentation publiziert werden.
