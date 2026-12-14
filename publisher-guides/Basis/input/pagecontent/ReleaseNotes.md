@@ -19,6 +19,8 @@ Datum: tbd.
 * `improve` Update auf neues ValueSet für den Schwangerschaftsstatus aus dem IPS/ EPS https://github.com/gematik/spec-ISiK-Basismodul/pull/1354
 * `documentation` Telematik-ID in den Beispielen `KrankenhausOrganisationBeispiel` und `AbteilungAllgemeinchirurgieOrganisationBeispiel` an die Bildungsregel für Krankenhäuser angepasst https://github.com/gematik/spec-ISiK-Basismodul/pull/1384
 * `documentation` Veröffentlichung und Verlinkung der Festlegung der bestätigungsrelevanten Systeme für Stufe 6 https://github.com/gematik/spec-ISiK-Basismodul/pull/1390
+* `improve` Profil `ISiKPersonImGesundheitsberuf`: Das Must-Support für `identifier:TelematikId` ist als bedingtes MS gekennzeichnet und gilt nur für Systeme, die die Telematik-ID des HBA führen. Eine Beschaffung, Erfassung oder Synchronisierung der Telematik-ID wird nicht gefordert
+* `improve` Übergreifende Festlegungen zu Must-Support-Flags: Abschnitt "Bedingtes Must-Support" ergänzt und Hinweise zu den Testszenarien um die Ausnahme für bedingte MS-Elemente erweitert
 
 
 ### Version 6.0.0
