@@ -23,8 +23,8 @@ Die Tags werden folgendermaßen verwendet:
 
 Datum: tbd.
 
-* `improve` Profil `ISiKPersonImGesundheitsberuf`: Das Must-Support für `identifier:TelematikId` ist als bedingtes MS gekennzeichnet und gilt nur für Systeme, die die Telematik-ID des HBA führen. Eine Beschaffung, Erfassung oder Synchronisierung der Telematik-ID wird nicht gefordert
-* `improve` Übergreifende Festlegungen zu Must-Support-Flags: Abschnitt "Bedingtes Must-Support" ergänzt und Hinweise zu den Testszenarien um die Ausnahme für bedingte MS-Elemente erweitert
+* `improve` Profil `ISiKPersonImGesundheitsberuf`: Das Must-Support für `identifier:TelematikId` ist als bedingtes MS gekennzeichnet und gilt nur für Systeme, die die Telematik-ID des HBA führen. Eine Beschaffung, Erfassung oder Synchronisierung der Telematik-ID wird nicht gefordert https://github.com/gematik/spec-ISiK-Basismodul/pull/1404
+* `improve` Übergreifende Festlegungen zu Must-Support-Flags: Abschnitt "Bedingtes Must-Support" ergänzt und Hinweise zu den Testszenarien um die Ausnahme für bedingte MS-Elemente erweitert https://github.com/gematik/spec-ISiK-Basismodul/pull/1404
 
 ## Version 5.2.0
 
