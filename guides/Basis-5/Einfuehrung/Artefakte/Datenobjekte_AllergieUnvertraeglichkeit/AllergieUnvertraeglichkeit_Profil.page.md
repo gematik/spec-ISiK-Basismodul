@@ -16,6 +16,10 @@ with
   no header
 </fql>
 
+### Hinweis zu den gebundenen ValueSets
+
+Die für `code.coding:snomed-ct` und `reaction.manifestation.coding:snomed-ct` gebundenen ValueSets der KBV sind nicht im ISiK-Package enthalten. Sie werden im Package `kbv.all.terminology.allergyintolerance` über den Zentralen Terminologieserver (ZTS) des BfArM bereitgestellt. Der Bezug ist auf der Seite "Terminologien" im Abschnitt "Terminologien aus externen Packages" beschrieben.
+
 ### Bestätigungsrelevanz
 <fql output="transpose">
 from
