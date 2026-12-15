@@ -19,6 +19,7 @@ Datum: tbd.
 * `improve` Update auf neues ValueSet für den Schwangerschaftsstatus aus dem IPS/ EPS https://github.com/gematik/spec-ISiK-Basismodul/pull/1354
 * `documentation` Telematik-ID in den Beispielen `KrankenhausOrganisationBeispiel` und `AbteilungAllgemeinchirurgieOrganisationBeispiel` an die Bildungsregel für Krankenhäuser angepasst https://github.com/gematik/spec-ISiK-Basismodul/pull/1384
 * `documentation` Veröffentlichung und Verlinkung der Festlegung der bestätigungsrelevanten Systeme für Stufe 6 https://github.com/gematik/spec-ISiK-Basismodul/pull/1390
+* `fix` CodeSystem-Fragment `MimeTypeCS` (`urn:ietf:bcp:13`) entfernt: Der Terminologieserver tx.fhir.org führt dieses CodeSystem selbst und lehnt ein mitgeliefertes Fragment ab, wodurch MIME-Type-Angaben (u. a. `CapabilityStatement.format`) nicht mehr validiert werden konnten. Das ValueSet `FhirMimeTypeVS` bleibt unverändert https://github.com/gematik/spec-ISiK-Basismodul/pull/1406
 
 
 ### Version 6.0.0
