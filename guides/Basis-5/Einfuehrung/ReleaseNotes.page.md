@@ -25,6 +25,8 @@ Datum: tbd.
 
 * `improve` Profil `ISiKPersonImGesundheitsberuf`: Das Must-Support für `identifier:TelematikId` ist als bedingtes MS gekennzeichnet und gilt nur für Systeme, die die Telematik-ID des HBA führen. Eine Beschaffung, Erfassung oder Synchronisierung der Telematik-ID wird nicht gefordert https://github.com/gematik/spec-ISiK-Basismodul/pull/1404
 * `improve` Übergreifende Festlegungen zu Must-Support-Flags: Abschnitt "Bedingtes Must-Support" ergänzt und Hinweise zu den Testszenarien um die Ausnahme für bedingte MS-Elemente erweitert https://github.com/gematik/spec-ISiK-Basismodul/pull/1404
+* `documentation` Bezug der KBV-ValueSets für Allergien und Unverträglichkeiten (Package `kbv.all.terminology.allergyintolerance`) über den Zentralen Terminologieserver des BfArM beschrieben (Seite "Terminologien", Hinweis am Profil ISiKAllergieUnvertraeglichkeit)
+* `documentation` Profil `ISiKAllergieUnvertraeglichkeit`: Hinweis an `code` nennt die tatsächliche Bindungsstärke 'preferred' statt 'extensible'; das Binding selbst ist unverändert
 
 ## Version 5.2.0
 
