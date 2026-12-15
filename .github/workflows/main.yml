@@ -118,6 +118,12 @@ jobs:
             ValueSet-mii-vs-icu-score-rass.json|VALUESET_INCLUDE_INVALID_CONCEPT_CODE|*Unknown code 'LA33966-5'*|ValueSet.compose.include[0].concept[8]
             ValueSet-mii-vs-icu-score-rass.json|VALUESET_INCLUDE_INVALID_CONCEPT_CODE|*Unknown code 'LA33967-3'*|ValueSet.compose.include[0].concept[9]
             Observation-ExampleOrganRASS20200311.json|Terminology_TX_NoValid_1_CC|*MII VS ICU Score RASS*|Observation.value.ofType(CodeableConcept)
+            # FIXME (PTDATA-2537): Gleiche Ursache wie oben, tx.fhir.org meldet die acht in LOINC 2.83 unbekannten LA-Codes inzwischen zusätzlich am Beispiel.
+            # Filter entfernen, sobald das Folgeticket zum RASS-ValueSet gelöst ist.
+            Observation-ExampleOrganRASS20200311.json|VALUESET_INVALID_FOR_VALIDATION|*mii-vs-icu-score-rass*which is not in the code system*|Observation.value.ofType(CodeableConcept)
+            # FIXME (PTDATA-2537): OPS-Code und ValueSet sind korrekt. Validator 6.9.11 schickt das OPS-CodeSystem ohne Cache an tx.fhir.org (23,9 MB), der Server nimmt ohne Cache höchstens 10 MB an.
+            # Filter entfernen, sobald das Folgeticket zur Validator-Version in der Pipeline gelöst ist.
+            Procedure-ReanimationBeispiel.json|Terminology_TX_NoValid_12|*no client side cache*|Procedure.code.coding[1]
             # Validation for https://hl7.org/fhir/uv/ips/STU2/ValueSet-medicine-route-of-administration.html currently fails because the .ch tx server fails during validation.
             # zulip thread: https://chat.fhir.org/#narrow/channel/179252-IG-creation/topic/https.3A.2F.2Ftx.2Efhir.2Ech.2Fr4.20responsible.20IPS.20VS.3F/with/607452517
             Medication-ExampleISiKMedikament2.json|Validation_VAL_Profile_NotSlice||Medication.form.coding[0]
