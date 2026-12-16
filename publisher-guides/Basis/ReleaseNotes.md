@@ -1,6 +1,6 @@
 <img align="right" width="250" height="47" src="https://raw.githubusercontent.com/gematik/gematik.github.io/master/Gematik_Logo_Flag_With_Background.png" /> <br />     
 
-# Release Notes your-repository-name
+# Release Notes Basis
 
 ## Release 1.0.1 (2022-05-25)
 
@@ -14,17 +14,3 @@
 
 - performance 1
 
-## Release 1.0.0 (2022-02-11)
-
-### changed
-
-- change 1
-- change 2
-
-### fixed
-
-- fixed 1
-
-### security
-
-- security 1
