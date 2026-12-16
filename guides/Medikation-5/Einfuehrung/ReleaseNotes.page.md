@@ -9,6 +9,7 @@ Die erste Ziffer X bezeichnet ein Major-Release und regelt die Gültigkeit von R
 Datum: tbd
 
 * `fix` Korrektur der Referenz im Beispiel `ISiKMedikament2` https://github.com/gematik/spec-ISiK-Basismodul/pull/1378
+* `fix` AMTS-Rolle: `date` verweist für RiskAssessment, AllergyIntolerance und Observation auf `clinical-date`. Die Suchparameter der CommonSearchParameters und `Observation.code` werden nicht mehr durch feste Array-Indizes überschrieben. Die Suchbeispiele für Observation verwenden den richtigen Ressourcentyp.
 
 
 ## Version 5.2.0
