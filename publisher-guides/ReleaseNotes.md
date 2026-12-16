@@ -2,7 +2,7 @@
 
 # Release Notes Basis
 
-## Release 1.0.1 (2022-05-25)
+## Release 1.0.1 
 
 ### added
 
