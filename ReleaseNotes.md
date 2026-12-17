@@ -2,6 +2,9 @@
 
 # Release Notes Basis
 
+Die Release Notes werden für ISiK in den einzelnen Implementierungsleitfäden gepflegt.
+Siehe zum Beispiel [IG Basis Stufe 5 Release Notes](publisher-guides\Basis\Einfuehrung\ReleaseNotes.page.md).
+
 ## Release 1.0.1 
 
 ### added
