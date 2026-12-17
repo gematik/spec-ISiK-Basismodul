@@ -228,24 +228,6 @@ Usage: #inline
 * gender = #male
 * birthDate = "1965-04-11"
 
-Instance: BloodPressureObservation
-InstanceOf: ISiKBlutdruckSystemischArteriell
-Usage: #inline
-Title: "Hypertensiver Blutdruck - ICU-Aufnahme"
-Description: "Kritischer Blutdruckwert (Systole 210 / Diastole 115 / MAP 140) vor Verlegung auf Intensivstation."
-* id = "880d8c69-fc05-4e1f-8203-a8ff40007f84"
-* text.status = #generated
-* text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\"><h3>Observation</h3>  <div><strong>Typ:</strong><span><span>85354-9</span><span> (http://loinc.org)</span></span></div>  <div><strong>Status:</strong><span>FINAL</span></div>  <div><strong>Kategorie:</strong><ul><li><span><span><span>vital-signs</span><span> (http://terminology.hl7.org/CodeSystem/observation-category)</span></span></span></li></ul></div>  <div><strong>Patient:</strong><span>urn:uuid:11c3de2f-d461-4063-a0c2-fde122e76a79</span></div>  <div><strong>Zeitpunkt:</strong><span>2025-07-22T14:10:00+02:00</span></div>    <div><strong>Messwerte:</strong><table style=\"border-collapse: collapse; width: 100%;\"><thead><tr style=\"background-color: #f2f2f2;\"><th style=\"border: 1px solid #ddd; padding: 8px;\">Parameter</th><th style=\"border: 1px solid #ddd; padding: 8px;\">Wert</th><th style=\"border: 1px solid #ddd; padding: 8px;\">Einheit</th></tr></thead><tbody><tr><td style=\"border: 1px solid #ddd; padding: 8px;\"><span>  <span>Systolisch</span></span></td><td style=\"border: 1px solid #ddd; padding: 8px;\"><span>210</span></td><td style=\"border: 1px solid #ddd; padding: 8px;\"><span>mmHg</span></td></tr><tr><td style=\"border: 1px solid #ddd; padding: 8px;\"><span>  <span>Diastolisch</span></span></td><td style=\"border: 1px solid #ddd; padding: 8px;\"><span>115</span></td><td style=\"border: 1px solid #ddd; padding: 8px;\"><span>mmHg</span></td></tr><tr><td style=\"border: 1px solid #ddd; padding: 8px;\"><span>  <span>Mittlerer arterieller Druck</span></span></td><td style=\"border: 1px solid #ddd; padding: 8px;\"><span>140</span></td><td style=\"border: 1px solid #ddd; padding: 8px;\"><span>mmHg</span></td></tr></tbody></table></div>    </div>"
-* status = #final
-* subject = Reference(urn:uuid:11c3de2f-d461-4063-a0c2-fde122e76a79)
-* effectiveDateTime = "2025-07-22T14:10:00+02:00"
-* component[SystolicBP]
-  * valueQuantity = 210 'mm[Hg]' "mmHg"
-* component[DiastolicBP]
-  * valueQuantity = 115 'mm[Hg]' "mmHg"
-* component[meanBP]
-  * valueQuantity = 140 'mm[Hg]' "mmHg"
-
 Instance: VentilationProcedure
 InstanceOf: Procedure
 Usage: #inline
@@ -357,9 +339,6 @@ Description: "Beispiel f√ºr ein Bundle mit Intensivstations-Verlegungsbericht f√
 * entry[+]
   * resource = ICUEncounter
   * fullUrl = "urn:uuid:88bdd3e7-fbd1-42b8-bd9f-9afdf1e31d41"
-* entry[+]
-  * resource = BloodPressureObservation
-  * fullUrl = "urn:uuid:880d8c69-fc05-4e1f-8203-a8ff40007f84"
 * entry[+]
   * resource = VentilationProcedure
   * fullUrl = "urn:uuid:61a2e9af-88f9-4ee2-a97f-c136530aadba"
