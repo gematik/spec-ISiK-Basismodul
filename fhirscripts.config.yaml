@@ -1,0 +1,18 @@
+install:
+  - firely_terminal
+  - sushi
+  - igpub
+  - publishtools
+  - igtools
+deploy:
+  env:
+    dev: gematik_gemspec_fhir_dev-0
+build:
+  builtin:
+    igtools: true
+  pipeline:
+    - requirements
+    - shell: bash ../../scripts/ig-publisher/copy-fsh-commons.sh publisher-guides/Basis
+    - sushi
+    - igpub
+    - igpub_qa
