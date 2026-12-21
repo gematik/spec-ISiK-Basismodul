@@ -11,6 +11,8 @@ build:
   builtin:
     igtools: true
   pipeline:
+    # IG Publisher muss in ./input-cache dieses Ordners liegen; Jenkins installiert nur anhand der Config im Root
+    - shell: fhirscripts install --config-file
     - requirements
     - shell: bash ../../scripts/ig-publisher/copy-fsh-commons.sh publisher-guides/Basis
     - sushi

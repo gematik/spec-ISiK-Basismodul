@@ -1,0 +1,13 @@
+# Einstieg für Jenkins, das nur die Config im Root liest. Der eigentliche Build steht in
+# publisher-guides/Basis/fhirscripts.config.yaml (installiert dort auch den IG Publisher).
+install:
+  - firely_terminal
+  - sushi
+  - publishtools
+  - igtools
+deploy:
+  env:
+    dev: gematik_gemspec_fhir_dev-0
+build:
+  pipeline:
+    - shell: cd publisher-guides/Basis && fhirscripts build pipeline
