@@ -1,7 +1,10 @@
 install:
   - firely_terminal
   - sushi
-  - igpub
+  # Gepinnt wie in der GitHub-CI: 2.3.5 bricht mit NPE ab (PTDATA-2412), ab 3.0.10 ist die
+  # Content-Security-Policy Pflicht, die das Template v0.0.1 nicht setzt
+  - name: igpub
+    version: 2.3.4
   - publishtools
   - igtools
 deploy:
