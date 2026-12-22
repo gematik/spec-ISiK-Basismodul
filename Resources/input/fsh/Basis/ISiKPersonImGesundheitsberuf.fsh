@@ -49,7 +49,8 @@ Während die Deutschen Basisprofile hier die Abkürzung LANR verwenden, ist im K
 * identifier[TelematikId] only IdentifierTelematikId
   * ^short = "Telematik-ID"
   * ^patternIdentifier.type = $v2-0203#PRN
-  * ^comment = "**Begründung MS:** Zur Verknüpfung der Practitioner-Instanz mit Diensten der Telematikinfrastruktur SOLL die Telematik-ID des HBA angegeben werden."
+  * ^comment = "**Bedingtes MS:** Das Must-Support gilt ausschließlich für Systeme, die die Telematik-ID des HBA für Personen im Gesundheitsberuf führen. Diese Systeme MÜSSEN die Telematik-ID bereitstellen. Eine Beschaffung, Erfassung oder Synchronisierung der Telematik-ID wird durch ISiK nicht gefordert. Für Systeme, die die Telematik-ID des HBA nicht führen, entsteht keine Implementierungspflicht.
+**Begründung MS:** Die Telematik-ID des HBA dient der Verknüpfung der Practitioner-Instanz mit Diensten der Telematikinfrastruktur, z.B. bei der Angabe des Authenticators in den Metadaten eines ePA-Dokuments."
   * type 1..
 * identifier[Mitarbeiterkennzeichen] MS
   * ^short = "Mitarbeiterkennzeichen"
