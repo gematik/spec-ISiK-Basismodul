@@ -1,11 +1,11 @@
 
 # Zielbild zur Weiterentwicklung des ISiK Kontaktmodell bis April 2027
 
-Status: Diskussionsentwurf (laufende Fortschreibung)
+Status: Diskussionsentwurf
 
-Letzte Änderung: 7.12.2026
+Letzte Änderung: 28.12.2026
 
-Dieses Dokument beschreibt identifizierte Fragestellungen und ein mögliches Zielbild für die Weiterentwicklung des ISiK Kontakt- (Encounter) und Fallmodells bis April 2027. Es handelt sich nicht um eine beschlossene Fachspezifikation.
+Dieses Dokument beschreibt identifizierte Fragestellungen und ein Zielbild für die Weiterentwicklung des ISiK Kontakt- (Encounter) und Fallmodells bis April 2027. Es handelt sich nicht um eine beschlossene Fachspezifikation.
 
 Kommentare und Rückmeldungen sind ausdrücklich erwünscht.
 
@@ -171,11 +171,11 @@ Die Klärung der o.g. Fragen und die Optionen beeinflussen:
 - Nutzung von Locations
 - Umgang mit "fehlenden" Encounter-Ebenen
 
-### 3. Geltungsbereich des ISiK-Fallmodells
+### 3. Geltungsbereich des ISiK-Kontakt- und Fallmodells
 
 #### Ausgangslage
 
-Das bestehende ISiK-Fallmodell wurde primär aus Sicht klassischer Krankenhaus-Informationssysteme entwickelt.
+Das bestehende ISiK-Kontakt- und Fallmodell wurde primär aus Sicht klassischer Krankenhaus-Informationssysteme entwickelt.
 
 Zunehmend stellt sich jedoch die Frage, wie mit Versorgungsformen umzugehen ist, die organisatorisch mit Krankenhäusern verbunden sind, aber nicht dem klassischen stationären Versorgungskontext entsprechen.
 
@@ -188,7 +188,7 @@ Hierzu gehören insbesondere:
 
 #### Fragestellungen
 
-- Welche Versorgungsformen sollen durch das ISiK-Fallmodell grundsätzlich adressiert werden?
+- Welche Versorgungsformen sollen durch das ISiK-Kontakt- und Fallmodell grundsätzlich adressiert werden?
    - Tendenz (aus 1. und 2. AG): ambulante Fälle im Scope; MVZ out of Scope.
 - Wo verläuft die fachliche Grenze zwischen Krankenhausversorgung und anderen Versorgungsformen?
 - Soll das Encounter-Modell auch ambulante Krankenhausstrukturen und MVZ-Kontexte explizit berücksichtigen?
@@ -197,7 +197,7 @@ Hierzu gehören insbesondere:
 
 #### Ziel bis April 2027
 
-Festlegung des fachlichen Geltungsbereichs des ISiK-Fallmodells als Grundlage für alle weiteren Modellierungsentscheidungen.
+Festlegung des fachlichen Geltungsbereichs des ISiK-Kontaktmodells als Grundlage für alle weiteren Modellierungsentscheidungen.
 
 ## Fachliche Problemstellungen
 
@@ -283,7 +283,7 @@ Eine zentrale Grundsatzfrage betrifft den Lebenszyklus von Diagnosen.
 
 Sind Diagnosen grundsätzlich:
 
-- fallbezogene Instanzen
+- Kontakt-bezogene Instanzen
 
 oder
 
@@ -419,9 +419,9 @@ Die Arbeiten konzentrieren sich auf drei übergreifende Architekturfragen:
 
 1. Soll EpisodeOfCare künftig als eigenes Konzept zur Abbildung medizinischer Versorgungsepisoden Bestandteil von ISiK werden?
    - Abgelehnt: Nein, EpisodeOfCare wird nach dem Stand der Diskussion der 1. "AG Encounter" vom 10.9.2026 zunächst nicht weiterverfolgt.
-2. Welche langfristige Rolle soll der Einrichtungskontakt innerhalb des ISiK-Fallmodells neben dem Account einnehmen?
+2. Welche langfristige Rolle soll der Einrichtungskontakt innerhalb des ISiK-Kontakt- und Fallmodells neben dem Account einnehmen?
    - Tendenz: Fürsprache zur Kontaktebene "Einrichtungskontakt" durch Vertreter von Software-Herstellern und MII-Vertreter (2. AG)
-3. Welchen fachlichen Geltungsbereich soll das ISiK-Fallmodell künftig abdecken, insbesondere hinsichtlich MVZs, ambulanter Krankenhausversorgung und sektorübergreifender Versorgungskontexte?
+3. Welchen fachlichen Geltungsbereich soll das ISiK-Kontakt- und Fallmodell künftig abdecken, insbesondere hinsichtlich MVZs, ambulanter Krankenhausversorgung und sektorübergreifender Versorgungskontexte?
    - Tendenz: ambulante Fälle in Scope; MVZs out of Scope (2. AG; Letzteres insbesondere durch DKG-Vertreter geäußert)
 
-Von der Beantwortung dieser drei Fragen hängen wesentliche Teile der zukünftigen Encounter-Modellierung und der Weiterentwicklung des ISiK-Fallkonzepts ab. Insbesondere die Detailfragen zu Wiederaufnahmen, Diagnosen, Hierarchien, Profilstruktur, Locations und Fallakten können erst auf Basis dieser strategischen Entscheidungen abschließend spezifiziert werden.
+Von der Beantwortung dieser drei Fragen hängen wesentliche Teile der zukünftigen Encounter-Modellierung und der Weiterentwicklung des ISiK-Kontakt- und Fallkonzepts ab. Insbesondere die Detailfragen zu Wiederaufnahmen, Diagnosen, Hierarchien, Profilstruktur, Locations und Fallakten können erst auf Basis dieser strategischen Entscheidungen abschließend spezifiziert werden.
